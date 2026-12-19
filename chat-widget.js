@@ -10,7 +10,8 @@
   const status = document.getElementById("chatStatus");
   const header = panel.querySelector(".chat-header");
   const positionKey = "pc-chat-position";
-  let dragState = null;
+  const launcherPositionKey = "pc-chat-launcher-position";
+  let launcherWasDragged = false;
   const sessionKey = "pc-chat-auth";
   const conversationKey = "pc-chat-conversation";
   let session;
@@ -19,60 +20,82 @@
   let messageIds = new Set();
   let busy = false;
 
-  function clampPosition(left, top) {
+  function clampPosition(element, left, top) {
     const margin = 8;
     return {
-      left: Math.max(margin, Math.min(left, window.innerWidth - panel.offsetWidth - margin)),
-      top: Math.max(margin, Math.min(top, window.innerHeight - panel.offsetHeight - margin))
+      left: Math.max(margin, Math.min(left, window.innerWidth - element.offsetWidth - margin)),
+      top: Math.max(margin, Math.min(top, window.innerHeight - element.offsetHeight - margin))
     };
   }
 
-  function setPosition(left, top) {
-    const position = clampPosition(left, top);
-    panel.style.left = `${position.left}px`;
-    panel.style.top = `${position.top}px`;
-    panel.style.right = "auto";
-    panel.style.bottom = "auto";
+  function setPosition(element, left, top) {
+    const position = clampPosition(element, left, top);
+    element.style.left = `${position.left}px`;
+    element.style.top = `${position.top}px`;
+    element.style.right = "auto";
+    element.style.bottom = "auto";
   }
 
-  try {
-    const savedPosition = JSON.parse(localStorage.getItem(positionKey) || "null");
-    if (Number.isFinite(savedPosition?.left) && Number.isFinite(savedPosition?.top)) {
-      setPosition(savedPosition.left, savedPosition.top);
+  function enableDragging(element, handle, storageKey, ignoreButtons) {
+    let dragState = null;
+    try {
+      const savedPosition = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (Number.isFinite(savedPosition?.left) && Number.isFinite(savedPosition?.top)) {
+        setPosition(element, savedPosition.left, savedPosition.top);
+      }
+    } catch {
+      localStorage.removeItem(storageKey);
     }
-  } catch {
-    localStorage.removeItem(positionKey);
+
+    handle.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || (ignoreButtons && event.target.closest("button"))) return;
+      const rect = element.getBoundingClientRect();
+      dragState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        moved: false
+      };
+      handle.classList.add("dragging");
+      handle.setPointerCapture(event.pointerId);
+      if (ignoreButtons) event.preventDefault();
+    });
+
+    handle.addEventListener("pointermove", (event) => {
+      if (!dragState || dragState.pointerId !== event.pointerId) return;
+      const dx = event.clientX - dragState.startX;
+      const dy = event.clientY - dragState.startY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) dragState.moved = true;
+      if (dragState.moved) {
+        setPosition(element, dragState.left + dx, dragState.top + dy);
+        event.preventDefault();
+      }
+    });
+
+    function stopDragging(event) {
+      if (!dragState || (event && dragState.pointerId !== event.pointerId)) return;
+      handle.classList.remove("dragging");
+      if (event && handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      const rect = element.getBoundingClientRect();
+      localStorage.setItem(storageKey, JSON.stringify({ left: rect.left, top: rect.top }));
+      if (element === launcher && dragState.moved) launcherWasDragged = true;
+      dragState = null;
+    }
+
+    handle.addEventListener("pointerup", stopDragging);
+    handle.addEventListener("pointercancel", stopDragging);
   }
 
-  header.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || event.target.closest("button")) return;
-    const rect = panel.getBoundingClientRect();
-    dragState = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top };
-    header.classList.add("dragging");
-    header.setPointerCapture(event.pointerId);
-    event.preventDefault();
-  });
-
-  header.addEventListener("pointermove", (event) => {
-    if (!dragState || dragState.pointerId !== event.pointerId) return;
-    setPosition(dragState.left + event.clientX - dragState.startX, dragState.top + event.clientY - dragState.startY);
-  });
-
-  function stopDragging(event) {
-    if (!dragState || (event && dragState.pointerId !== event.pointerId)) return;
-    header.classList.remove("dragging");
-    if (event && header.hasPointerCapture(event.pointerId)) header.releasePointerCapture(event.pointerId);
-    const rect = panel.getBoundingClientRect();
-    localStorage.setItem(positionKey, JSON.stringify({ left: rect.left, top: rect.top }));
-    dragState = null;
-  }
-
-  header.addEventListener("pointerup", stopDragging);
-  header.addEventListener("pointercancel", stopDragging);
+  enableDragging(panel, header, positionKey, true);
+  enableDragging(launcher, launcher, launcherPositionKey, false);
   window.addEventListener("resize", () => {
-    if (panel.style.left && panel.style.top) {
-      const rect = panel.getBoundingClientRect();
-      setPosition(rect.left, rect.top);
+    for (const element of [panel, launcher]) {
+      if (element.style.left && element.style.top) {
+        const rect = element.getBoundingClientRect();
+        setPosition(element, rect.left, rect.top);
+      }
     }
   });
 
@@ -273,7 +296,12 @@
     ]
   };
 
-  launcher.addEventListener("click", () => {
+  launcher.addEventListener("click", (event) => {
+    if (launcherWasDragged) {
+      launcherWasDragged = false;
+      event.preventDefault();
+      return;
+    }
     const opened = panel.classList.toggle("open");
     launcher.setAttribute("aria-expanded", String(opened));
     if (opened) startChat();

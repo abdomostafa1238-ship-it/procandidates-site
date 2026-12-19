@@ -9,6 +9,7 @@
   const options = document.getElementById("chatOptions");
   const status = document.getElementById("chatStatus");
   const header = panel.querySelector(".chat-header");
+  const launcherLabel = document.getElementById("chatLauncherLabel");
   const groupPositionKey = "pc-chat-group-position";
   let launcherWasDragged = false;
   const sessionKey = "pc-chat-auth";
@@ -51,6 +52,11 @@
       element.style.top = `${top}px`;
       element.style.right = "auto";
       element.style.bottom = "auto";
+    }
+    if (launcherLabel) {
+      const labelOnLeft = position.launcherLeft + launcher.offsetWidth / 2 > window.innerWidth / 2;
+      launcherLabel.style.left = labelOnLeft ? "auto" : "calc(100% + 8px)";
+      launcherLabel.style.right = labelOnLeft ? "calc(100% + 8px)" : "auto";
     }
   }
 
@@ -158,6 +164,17 @@
     const position = currentGroupPosition();
     applyGroupPosition(position.panelLeft, position.panelTop, position.launcherLeft, position.launcherTop);
   });
+
+  if (launcherLabel) {
+    function cycleAssistantLabel() {
+      launcherLabel.classList.add("visible");
+      window.setTimeout(() => {
+        launcherLabel.classList.remove("visible");
+        window.setTimeout(cycleAssistantLabel, 7000);
+      }, 3000);
+    }
+    cycleAssistantLabel();
+  }
 
   if (!config || !config.supabaseUrl || !config.publishableKey) {
     showError("Chat is not configured yet.");

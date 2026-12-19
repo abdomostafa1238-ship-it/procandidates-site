@@ -37,6 +37,7 @@
     .application-questions p{margin:0;color:var(--ink)}
     .contact{background:linear-gradient(120deg,#1d2817,#151a16);border:1px solid #35422c;border-radius:24px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:26px}.contact p{color:var(--muted);margin:8px 0 0;max-width:620px}
     .social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.social-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.social-card h3{margin:8px 0 6px}.social-card p{margin:0;color:var(--muted)}.social-card.coming-soon{opacity:.72}.social-status{color:var(--lime);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+    .chat-launcher{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;box-shadow:0 14px 36px #0007;padding:0;font-size:1.35rem}.chat-panel{position:fixed;right:20px;bottom:88px;z-index:31;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 112px));display:none;flex-direction:column;background:#151a16;border:1px solid #3b4736;border-radius:20px;box-shadow:0 20px 60px #000a;overflow:hidden}.chat-panel.open{display:flex}.chat-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line);background:#1b221b}.chat-title{font-weight:800}.chat-status{color:var(--lime);font-size:.76rem}.chat-close{width:34px;height:34px;min-height:34px;padding:0;background:transparent;color:var(--ink);border-color:var(--line);border-radius:50%}.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.chat-message{max-width:86%;padding:10px 12px;border-radius:14px;font-size:.88rem;line-height:1.45}.chat-message.bot{align-self:flex-start;background:#20291b;border:1px solid var(--line)}.chat-message.user{align-self:flex-end;background:var(--lime);color:#15200a}.chat-options{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 10px}.chat-option{min-height:36px;padding:7px 10px;font-size:.78rem;border-color:var(--line);background:var(--panel);color:var(--ink)}.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.chat-input{min-width:0;flex:1;border:1px solid var(--line);border-radius:999px;background:#101311;color:var(--ink);padding:10px 13px;font:inherit}.chat-send{min-height:42px;padding:8px 13px}.chat-whatsapp{color:var(--lime);text-decoration:underline}
     footer{padding:28px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     [dir="rtl"]{font-family:Tahoma,Arial,sans-serif}[dir="rtl"] .eyebrow{letter-spacing:0}[dir="rtl"] .note{border-left:0;border-right:3px solid var(--lime);padding:4px 18px 4px 0}
     :focus-visible{outline:3px solid #e6ff99;outline-offset:3px}
@@ -221,7 +222,70 @@
   </main>
 
   <footer class="wrap"><span>ProCandidates · CX/CS Skills Training</span><span data-en="A working brand and draft site; company details to be confirmed." data-ar="اسم وهوية مبدئية وصفحة تجريبية؛ تفاصيل الشركة قيد التأكيد.">A working brand and draft site; company details to be confirmed.</span></footer>
+
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open ProCandidates assistant" aria-expanded="false" aria-controls="chatPanel" data-en="Open chat" data-ar="افتح المحادثة" title="Chat with ProCandidates">💬</button>
+  <aside class="chat-panel" id="chatPanel" aria-label="ProCandidates assistant" aria-live="polite">
+    <div class="chat-header">
+      <div><div class="chat-title" data-en="ProCandidates Assistant" data-ar="مساعد ProCandidates">ProCandidates Assistant</div><div class="chat-status" data-en="Online · answers instantly" data-ar="متاح · يجيب فوراً">Online · answers instantly</div></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-options" id="chatOptions">
+      <button class="chat-option" type="button" data-answer="plans" data-en="Plans and prices" data-ar="الخطط والأسعار">Plans and prices</button>
+      <button class="chat-option" type="button" data-answer="application" data-en="How to apply" data-ar="طريقة التقديم">How to apply</button>
+      <button class="chat-option" type="button" data-answer="jobs" data-en="Job opportunities" data-ar="فرص العمل">Job opportunities</button>
+      <button class="chat-option" type="button" data-answer="whatsapp" data-en="Talk to a person" data-ar="التحدث مع شخص">Talk to a person</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input class="chat-input" id="chatInput" type="text" maxlength="300" autocomplete="off" aria-label="Chat message" data-en-placeholder="Ask a question..." data-ar-placeholder="اكتب سؤالك..." placeholder="Ask a question...">
+      <button class="chat-send" type="submit" data-en="Send" data-ar="إرسال">Send</button>
+    </form>
+  </aside>
   <script>
+    const chatLauncher=document.getElementById('chatLauncher');
+    const chatPanel=document.getElementById('chatPanel');
+    const chatClose=document.getElementById('chatClose');
+    const chatMessages=document.getElementById('chatMessages');
+    const chatForm=document.getElementById('chatForm');
+    const chatInput=document.getElementById('chatInput');
+    const chatOptions=document.getElementById('chatOptions');
+
+    function chatText(en,ar){return document.documentElement.lang==='ar'?ar:en}
+    function addChatMessage(text,sender='bot'){
+      const message=document.createElement('div');
+      message.className='chat-message '+sender;
+      message.textContent=text;
+      chatMessages.appendChild(message);
+      chatMessages.scrollTop=chatMessages.scrollHeight;
+    }
+
+    function plannedAnswer(topic){
+      const answers={
+        plans:{en:'Plan 1: Language Improvement + Interview Preparation costs EGP 800. Plan 2: Skills-Focused Interview Preparation costs EGP 300. After reviewing your application, our team recommends the best-fit plan.',ar:'الخطة 1: تطوير اللغة والاستعداد للمقابلات بسعر 800 جنيه. الخطة 2: الاستعداد للمقابلات حسب المهارات بسعر 300 جنيه. بعد مراجعة طلبك، يرشح فريقنا الخطة الأنسب لك.'},
+        application:{en:'Apply through the Google Form and upload the required English voice note. After submission, our team reviews your application and recommends a plan.',ar:'قدّم من خلال نموذج Google وارفع التسجيل الصوتي الإنجليزي المطلوب. بعد الإرسال، يراجع فريقنا الطلب ويرشح لك الخطة المناسبة.'},
+        jobs:{en:'ProCandidates aims to connect job-ready learners with relevant contact-center opportunities when available. Employers make the hiring decisions, so training does not guarantee a job or interview.',ar:'يهدف ProCandidates إلى ربط المتدربين المستعدين بفرص مناسبة في مراكز الاتصال عند توفرها. قرارات التوظيف للشركات، لذا لا يضمن التدريب مقابلة أو وظيفة.'},
+        english:{en:'Plan 1 improves practical English speaking, listening, and reading, plus workplace vocabulary, mock interviews, and feedback.',ar:'تطور الخطة 1 مهارات التحدث والاستماع والقراءة العملية، ومفردات العمل، والمقابلات التجريبية والملاحظات.'},
+        whatsapp:{en:'For personal help, open WhatsApp: https://wa.me/201031101116',ar:'للمساعدة الشخصية، افتح واتساب: https://wa.me/201031101116'}
+      };
+      return answers[topic] ? (document.documentElement.lang==='ar'?answers[topic].ar:answers[topic].en) : null;
+    }
+
+    function answerQuestion(question){
+      const q=question.toLowerCase();
+      if(/price|cost|fee|سعر|تكلفة/.test(q))return plannedAnswer('plans');
+      if(/apply|application|form|تقدم|تقديم|نموذج/.test(q))return plannedAnswer('application');
+      if(/job|hire|placement|work|وظيف|شغل|تعيين/.test(q))return plannedAnswer('jobs');
+      if(/english|language|speaking|listening|reading|انجليزي|لغة|تحدث|قراءة|استماع/.test(q))return plannedAnswer('english');
+      if(/whatsapp|person|human|واتساب|شخص/.test(q))return plannedAnswer('whatsapp');
+      return chatText('I can help with plans, application steps, English training, or job opportunities. For a specific inquiry, contact us on WhatsApp.','يمكنني مساعدتك في الخطط وطلبات التقديم والتدريب على الإنجليزية وفرص العمل. للاستفسار الخاص، تواصل معنا عبر واتساب.');
+    }
+
+    function openChat(){chatPanel.classList.add('open');chatLauncher.setAttribute('aria-expanded','true');if(!chatMessages.dataset.started){chatMessages.dataset.started='yes';addChatMessage(chatText('Hello! How can I help you today?','مرحباً! كيف يمكنني مساعدتك اليوم؟'));}}
+    chatLauncher.addEventListener('click',()=>{chatPanel.classList.contains('open')?chatPanel.classList.remove('open'):openChat();if(!chatPanel.classList.contains('open'))chatLauncher.setAttribute('aria-expanded','false')});
+    chatClose.addEventListener('click',()=>{chatPanel.classList.remove('open');chatLauncher.setAttribute('aria-expanded','false');chatLauncher.focus()});
+    chatOptions.addEventListener('click',(event)=>{const button=event.target.closest('[data-answer]');if(!button)return;addChatMessage(button.textContent.trim(),'user');const answer=plannedAnswer(button.dataset.answer);if(answer)addChatMessage(answer,'bot')});
+    chatForm.addEventListener('submit',(event)=>{event.preventDefault();const question=chatInput.value.trim();if(!question)return;addChatMessage(question,'user');chatInput.value='';window.setTimeout(()=>addChatMessage(answerQuestion(question),'bot'),180)});
+
     const toggle=document.getElementById('languageToggle');
     let language='en';
     toggle.addEventListener('click',()=>{
@@ -231,6 +295,8 @@
       document.querySelectorAll('[data-en][data-ar]').forEach((el)=>{el.textContent=el.dataset[language]});
       toggle.textContent=language==='en'?'العربية':'English';
       toggle.setAttribute('aria-label',language==='en'?'Switch to Arabic':'Switch to English');
+      const chatPlaceholder=chatInput.getAttribute(language==='en'?'data-en-placeholder':'data-ar-placeholder');
+      chatInput.placeholder=chatPlaceholder||'';
     });
   </script>
 </body>

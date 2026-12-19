@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-labelledby="title desc">
+  <title id="title">ProCandidates</title>
+  <desc id="desc">A geometric P monogram with ascending skill steps representing preparation for a CX career.</desc>
+  <defs>
+    <linearGradient id="pc-p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9ff7a"/>
+      <stop offset="1" stop-color="#b9ec42"/>
+    </linearGradient>
+  </defs>
+  <path d="M25 138V22h62c35 0 57 20 57 51S122 124 87 124H61v14H25Z" fill="url(#pc-p)"/>
+  <path d="M61 52v42h25c15 0 23-7 23-21S101 52 86 52H61Z" fill="#101311"/>
+  <path d="M68 84h9V72h11V61h11" fill="none" stroke="#c8f34a" stroke-linecap="square" stroke-linejoin="miter" stroke-width="6"/>
+  <circle cx="100" cy="61" r="4" fill="#f4f4ed"/>
+  <text x="168" y="87" fill="#f4f4ed" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="48" font-weight="760" letter-spacing="-2.2">Pro<tspan fill="#c8f34a">Candidates</tspan></text>
+  <text x="172" y="121" fill="#b7c0b7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="650" letter-spacing="3">LEARN · PRACTISE · GROW</text>
+</svg>

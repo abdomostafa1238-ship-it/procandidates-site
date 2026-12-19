@@ -36,10 +36,11 @@
     .application-questions li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
     .application-questions p{margin:0;color:var(--ink)}
     .contact{background:linear-gradient(120deg,#1d2817,#151a16);border:1px solid #35422c;border-radius:24px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:26px}.contact p{color:var(--muted);margin:8px 0 0;max-width:620px}
+    .social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.social-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.social-card h3{margin:8px 0 6px}.social-card p{margin:0;color:var(--muted)}.social-card.coming-soon{opacity:.72}.social-status{color:var(--lime);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em}
     footer{padding:28px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     [dir="rtl"]{font-family:Tahoma,Arial,sans-serif}[dir="rtl"] .eyebrow{letter-spacing:0}[dir="rtl"] .note{border-left:0;border-right:3px solid var(--lime);padding:4px 18px 4px 0}
     :focus-visible{outline:3px solid #e6ff99;outline-offset:3px}
-    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid,.application-questions{grid-template-columns:1fr}.two-col,.plans-grid{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid,.application-questions,.social-grid{grid-template-columns:1fr}.two-col,.plans-grid{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
     @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 28px))}.topbar{padding:16px 0}.brand img{width:190px}.language{padding:7px 10px}.hero{padding-top:52px}}
   </style>
 </head>
@@ -51,6 +52,7 @@
       <a class="nav-link" href="#approach" data-en="How it works" data-ar="طريقتنا">How it works</a>
       <a class="nav-link" href="#plans" data-en="Plans" data-ar="الخطط">Plans</a>
       <a class="nav-link" href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+      <a class="nav-link" href="#social" data-en="Social" data-ar="التواصل الاجتماعي">Social</a>
       <a class="nav-link" href="#apply" data-en="Apply" data-ar="التقديم">Apply</a>
       <button class="language" id="languageToggle" type="button" aria-label="Switch to Arabic">العربية</button>
     </nav>
@@ -149,6 +151,33 @@
           <div class="eyebrow" data-en="Coming soon" data-ar="قريباً">Coming soon</div>
           <h2 data-en="General English for everyday life and work." data-ar="الإنجليزية العامة للحياة اليومية والعمل.">General English for everyday life and work.</h2>
           <p data-en="We are planning a broader English course to help learners build well-rounded language skills for daily communication and the workplace. Course details and launch dates will be announced when confirmed." data-ar="نعمل على إعداد دورة أوسع في اللغة الإنجليزية لمساعدة المتعلمين على تطوير مهارات لغوية متكاملة للتواصل اليومي والعمل. سنعلن تفاصيل الدورة وموعد إطلاقها بعد تأكيدهما.">We are planning a broader English course to help learners build well-rounded language skills for daily communication and the workplace. Course details and launch dates will be announced when confirmed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" data-en="Stay connected" data-ar="تابعنا دائماً">Stay connected</div>
+          <h2 data-en="Follow ProCandidates." data-ar="تابع ProCandidates.">Follow ProCandidates.</h2>
+          <p data-en="Follow our latest training tips, learner stories, course updates, interview guidance, and next-batch announcements." data-ar="تابع أحدث نصائحنا التدريبية وقصص المتعلمين وتحديثات الدورات وإرشادات المقابلات وإعلانات المجموعات القادمة.">Follow our latest training tips, learner stories, course updates, interview guidance, and next-batch announcements.</p>
+        </div>
+        <div class="social-grid">
+          <article class="social-card coming-soon">
+            <div class="social-status" data-en="Link coming soon" data-ar="الرابط قريباً">Link coming soon</div>
+            <h3 data-en="TikTok" data-ar="تيك توك">TikTok</h3>
+            <p data-en="Short training tips, mock-call clips, and interview practice." data-ar="نصائح تدريبية قصيرة ومقاطع محاكاة المكالمات والتدرب على المقابلات.">Short training tips, mock-call clips, and interview practice.</p>
+          </article>
+          <article class="social-card coming-soon">
+            <div class="social-status" data-en="Link coming soon" data-ar="الرابط قريباً">Link coming soon</div>
+            <h3 data-en="Facebook" data-ar="فيسبوك">Facebook</h3>
+            <p data-en="Program updates, announcements, and useful career-preparation content." data-ar="تحديثات البرنامج والإعلانات والمحتوى المفيد للاستعداد المهني.">Program updates, announcements, and useful career-preparation content.</p>
+          </article>
+          <article class="social-card coming-soon">
+            <div class="social-status" data-en="Link coming soon" data-ar="الرابط قريباً">Link coming soon</div>
+            <h3 data-en="Instagram" data-ar="إنستجرام">Instagram</h3>
+            <p data-en="Behind-the-scenes learning, learner highlights, and practical English tips." data-ar="لقطات من داخل التدريب وتسليط الضوء على المتعلمين ونصائح عملية للغة الإنجليزية.">Behind-the-scenes learning, learner highlights, and practical English tips.</p>
+          </article>
         </div>
       </div>
     </section>

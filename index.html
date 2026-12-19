@@ -223,8 +223,8 @@
 
   <footer class="wrap"><span>ProCandidates · CX/CS Skills Training</span><span data-en="A working brand and draft site; company details to be confirmed." data-ar="اسم وهوية مبدئية وصفحة تجريبية؛ تفاصيل الشركة قيد التأكيد.">A working brand and draft site; company details to be confirmed.</span></footer>
 
-  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open ProCandidates assistant" aria-expanded="false" aria-controls="chatPanel" data-en="Open chat" data-ar="افتح المحادثة" title="Chat with ProCandidates">💬</button>
-  <aside class="chat-panel" id="chatPanel" aria-label="ProCandidates assistant" aria-live="polite">
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Close ProCandidates assistant" aria-expanded="true" aria-controls="chatPanel" data-en="Open chat" data-ar="افتح المحادثة" title="Chat with ProCandidates">💬</button>
+  <aside class="chat-panel open" id="chatPanel" aria-label="ProCandidates assistant" aria-live="polite">
     <div class="chat-header">
       <div><div class="chat-title" data-en="ProCandidates Assistant" data-ar="مساعد ProCandidates">ProCandidates Assistant</div><div class="chat-status" data-en="Online · answers instantly" data-ar="متاح · يجيب فوراً">Online · answers instantly</div></div>
       <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
@@ -285,6 +285,9 @@
     chatClose.addEventListener('click',()=>{chatPanel.classList.remove('open');chatLauncher.setAttribute('aria-expanded','false');chatLauncher.focus()});
     chatOptions.addEventListener('click',(event)=>{const button=event.target.closest('[data-answer]');if(!button)return;addChatMessage(button.textContent.trim(),'user');const answer=plannedAnswer(button.dataset.answer);if(answer)addChatMessage(answer,'bot')});
     chatForm.addEventListener('submit',(event)=>{event.preventDefault();const question=chatInput.value.trim();if(!question)return;addChatMessage(question,'user');chatInput.value='';window.setTimeout(()=>addChatMessage(answerQuestion(question),'bot'),180)});
+
+    openChat();
+    chatLauncher.setAttribute('aria-label',chatText('Close chat','إغلاق المحادثة'));
 
     const toggle=document.getElementById('languageToggle');
     let language='en';

@@ -8,6 +8,9 @@
   const input = document.getElementById("chatInput");
   const options = document.getElementById("chatOptions");
   const status = document.getElementById("chatStatus");
+  const header = panel.querySelector(".chat-header");
+  const positionKey = "pc-chat-position";
+  let dragState = null;
   const sessionKey = "pc-chat-auth";
   const conversationKey = "pc-chat-conversation";
   let session;
@@ -15,6 +18,63 @@
   let pollTimer;
   let messageIds = new Set();
   let busy = false;
+
+  function clampPosition(left, top) {
+    const margin = 8;
+    return {
+      left: Math.max(margin, Math.min(left, window.innerWidth - panel.offsetWidth - margin)),
+      top: Math.max(margin, Math.min(top, window.innerHeight - panel.offsetHeight - margin))
+    };
+  }
+
+  function setPosition(left, top) {
+    const position = clampPosition(left, top);
+    panel.style.left = `${position.left}px`;
+    panel.style.top = `${position.top}px`;
+    panel.style.right = "auto";
+    panel.style.bottom = "auto";
+  }
+
+  try {
+    const savedPosition = JSON.parse(localStorage.getItem(positionKey) || "null");
+    if (Number.isFinite(savedPosition?.left) && Number.isFinite(savedPosition?.top)) {
+      setPosition(savedPosition.left, savedPosition.top);
+    }
+  } catch {
+    localStorage.removeItem(positionKey);
+  }
+
+  header.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || event.target.closest("button")) return;
+    const rect = panel.getBoundingClientRect();
+    dragState = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top };
+    header.classList.add("dragging");
+    header.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+
+  header.addEventListener("pointermove", (event) => {
+    if (!dragState || dragState.pointerId !== event.pointerId) return;
+    setPosition(dragState.left + event.clientX - dragState.startX, dragState.top + event.clientY - dragState.startY);
+  });
+
+  function stopDragging(event) {
+    if (!dragState || (event && dragState.pointerId !== event.pointerId)) return;
+    header.classList.remove("dragging");
+    if (event && header.hasPointerCapture(event.pointerId)) header.releasePointerCapture(event.pointerId);
+    const rect = panel.getBoundingClientRect();
+    localStorage.setItem(positionKey, JSON.stringify({ left: rect.left, top: rect.top }));
+    dragState = null;
+  }
+
+  header.addEventListener("pointerup", stopDragging);
+  header.addEventListener("pointercancel", stopDragging);
+  window.addEventListener("resize", () => {
+    if (panel.style.left && panel.style.top) {
+      const rect = panel.getBoundingClientRect();
+      setPosition(rect.left, rect.top);
+    }
+  });
 
   if (!config || !config.supabaseUrl || !config.publishableKey) {
     showError("Chat is not configured yet.");

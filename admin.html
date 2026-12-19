@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <title>ProCandidates · Chat Inbox</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101311;--panel:#171c18;--ink:#f4f4ed;--muted:#b7c0b7;--lime:#c8f34a;--line:#303831}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#26321c 0,transparent 36rem),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(1040px,calc(100% - 32px));margin:36px auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+    h1,h2,h3,p{margin-top:0}h1{font-size:1.8rem}button,input{font:inherit}button{border:1px solid var(--lime);border-radius:999px;background:var(--lime);color:#15200a;padding:10px 16px;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+    input{border:1px solid var(--line);border-radius:10px;background:#101311;color:var(--ink);padding:11px 12px;width:100%}label{display:block;color:var(--muted);margin:12px 0 6px}
+    .login{max-width:480px;margin:12vh auto}.muted{color:var(--muted)}.error{color:#ffb4a8}.status{color:var(--lime);min-height:1.5em}
+    .inbox{display:none;grid-template-columns:minmax(230px, .75fr) minmax(0, 1.5fr);gap:16px}.inbox.visible{display:grid}.conversation-list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+    .conversation{background:#101311;color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;width:100%;font-weight:500}.conversation.selected{border-color:var(--lime)}.conversation small{display:block;color:var(--muted);margin-top:4px}
+    .thread{display:flex;flex-direction:column;min-height:65vh}.thread-title{padding-bottom:12px;border-bottom:1px solid var(--line)}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:14px 0}
+    .message{max-width:85%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.visitor{align-self:flex-start;background:#20291b;border:1px solid var(--line)}.message.operator{align-self:flex-end;background:var(--lime);color:#15200a}
+    .reply{display:flex;gap:8px}.reply input{flex:1}.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.empty{color:var(--muted);padding:20px 0}
+    @media(max-width:700px){main{margin:18px auto}.inbox.visible{grid-template-columns:1fr}.conversation-list{max-height:30vh}.thread{min-height:55vh}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel login" id="loginPanel">
+      <h1>ProCandidates chat inbox</h1>
+      <p class="muted">Sign in with the email allowlisted in the Supabase setup to read and reply to customer chats.</p>
+      <form id="loginForm">
+        <label for="email">Operator email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <button id="loginButton" type="submit">Email me a sign-in link</button>
+      </form>
+      <p class="status" id="loginStatus" role="status"></p>
+      <p class="error" id="loginError" role="alert"></p>
+    </section>
+
+    <section id="inbox" class="inbox">
+      <aside class="panel">
+        <div class="topline">
+          <div><h1>Chat inbox</h1><p class="muted">Customer conversations</p></div>
+          <button type="button" id="signOut">Sign out</button>
+        </div>
+        <p class="status" id="inboxStatus" role="status"></p>
+        <div class="conversation-list" id="conversationList"></div>
+      </aside>
+      <section class="panel thread">
+        <h2 class="thread-title" id="threadTitle">Choose a conversation</h2>
+        <div class="messages" id="threadMessages" aria-live="polite">
+          <p class="empty">Select a conversation to view messages.</p>
+        </div>
+        <form class="reply" id="replyForm">
+          <input id="replyInput" maxlength="2000" autocomplete="off" placeholder="Write a reply…" aria-label="Write a reply" disabled>
+          <button type="submit" id="replyButton" disabled>Reply</button>
+        </form>
+        <p class="error" id="threadError" role="alert"></p>
+      </section>
+    </section>
+  </main>
+  <script src="chat-config.js"></script>
+  <script>
+    (() => {
+      const config = window.PROCANDIDATES_CHAT_CONFIG;
+      const authKey = "pc-chat-admin-auth";
+      const loginPanel = document.getElementById("loginPanel");
+      const inbox = document.getElementById("inbox");
+      const loginForm = document.getElementById("loginForm");
+      const loginStatus = document.getElementById("loginStatus");
+      const loginError = document.getElementById("loginError");
+      const inboxStatus = document.getElementById("inboxStatus");
+      const conversationList = document.getElementById("conversationList");
+      const threadTitle = document.getElementById("threadTitle");
+      const threadMessages = document.getElementById("threadMessages");
+      const threadError = document.getElementById("threadError");
+      const replyForm = document.getElementById("replyForm");
+      const replyInput = document.getElementById("replyInput");
+      const replyButton = document.getElementById("replyButton");
+      let session;
+      let activeUser;
+      let selectedConversation;
+      let conversationRows = [];
+      let messageIds = new Set();
+      let messageTimer;
+      let conversationTimer;
+
+      function saveSession(value) {
+        session = value;
+        localStorage.setItem(authKey, JSON.stringify(value));
+      }
+
+      function loadSession() {
+        try {
+          session = JSON.parse(localStorage.getItem(authKey) || "null");
+        } catch {
+          localStorage.removeItem(authKey);
+          session = null;
+        }
+      }
+
+      async function authRequest(path, body) {
+        const response = await fetch(`${config.supabaseUrl}/auth/v1/${path}`, {
+          method: "POST",
+          headers: { apikey: config.publishableKey, "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.msg || result.message || "Sign-in failed");
+        return result;
+      }
+
+      async function ensureSession() {
+        if (session?.access_token && session.expires_at > Date.now() / 1000 + 60) return session;
+        if (session?.refresh_token) {
+          try {
+            const renewed = await authRequest("token?grant_type=refresh_token", {
+              refresh_token: session.refresh_token
+            });
+            saveSession({ ...renewed, expires_at: Date.now() / 1000 + renewed.expires_in });
+            return session;
+          } catch {
+            localStorage.removeItem(authKey);
+            session = null;
+          }
+        }
+        throw new Error("Please sign in again.");
+      }
+
+      async function api(path, options = {}) {
+        const current = await ensureSession();
+        const response = await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+          method: options.method || "GET",
+          headers: {
+            apikey: config.publishableKey,
+            Authorization: `Bearer ${current.access_token}`,
+            "Content-Type": "application/json",
+            Prefer: options.prefer || "return=representation"
+          },
+          body: options.body ? JSON.stringify(options.body) : undefined
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(detail || `Request failed (${response.status})`);
+        }
+        if (response.status === 204) return null;
+        const body = await response.text();
+        return body ? JSON.parse(body) : null;
+      }
+
+      async function getUser() {
+        const current = await ensureSession();
+        const response = await fetch(`${config.supabaseUrl}/auth/v1/user`, {
+          headers: {
+            apikey: config.publishableKey,
+            Authorization: `Bearer ${current.access_token}`
+          }
+        });
+        if (!response.ok) throw new Error("Sign-in expired. Request a new link.");
+        activeUser = await response.json();
+      }
+
+      function setSignedIn() {
+        loginPanel.style.display = "none";
+        inbox.classList.add("visible");
+        startPolling();
+      }
+
+      function messageNode(message) {
+        if (messageIds.has(message.id)) return;
+        messageIds.add(message.id);
+        const node = document.createElement("div");
+        node.className = `message ${message.sender}`;
+        node.textContent = message.body;
+        threadMessages.appendChild(node);
+        threadMessages.scrollTop = threadMessages.scrollHeight;
+      }
+
+      function renderConversations(rows) {
+        const previous = selectedConversation;
+        conversationRows = rows;
+        conversationList.replaceChildren();
+        if (!rows.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No conversations yet. New customer chats will appear here.";
+          conversationList.appendChild(empty);
+          return;
+        }
+        rows.forEach((row) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `conversation${row.id === selectedConversation ? " selected" : ""}`;
+          button.dataset.id = row.id;
+          button.textContent = row.human_requested ? "Customer requested a team member" : "Customer conversation";
+          const time = document.createElement("small");
+          time.textContent = new Date(row.created_at).toLocaleString();
+          button.appendChild(time);
+          conversationList.appendChild(button);
+        });
+        if (previous && rows.some((row) => row.id === previous)) {
+          selectConversation(previous);
+        } else if (!selectedConversation) {
+          selectConversation(rows[0].id);
+        }
+      }
+
+      async function refreshConversations() {
+        const rows = await api("pc_chat_conversations?select=id,visitor_id,human_requested,created_at&order=created_at.desc&limit=100");
+        renderConversations(rows);
+        inboxStatus.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+      }
+
+      async function refreshThread() {
+        if (!selectedConversation) return;
+        const rows = await api(
+          `pc_chat_messages?conversation_id=eq.${encodeURIComponent(selectedConversation)}&select=id,sender,body,created_at&order=created_at.asc&limit=200`
+        );
+        rows.forEach(messageNode);
+      }
+
+      async function selectConversation(id) {
+        selectedConversation = id;
+        messageIds = new Set();
+        threadMessages.replaceChildren();
+        const row = conversationRows.find((item) => item.id === id);
+        threadTitle.textContent = row?.human_requested
+          ? "Conversation · human requested"
+          : "Customer conversation";
+        replyInput.disabled = false;
+        replyButton.disabled = false;
+        conversationList.querySelectorAll(".conversation").forEach((button) => {
+          button.classList.toggle("selected", button.dataset.id === id);
+        });
+        try {
+          await refreshThread();
+          threadError.textContent = "";
+        } catch (error) {
+          console.error("Could not load chat thread", error);
+          threadError.textContent = "Could not load this conversation. Check access and try again.";
+        }
+      }
+
+      function startPolling() {
+        refreshConversations().catch((error) => {
+          console.error("Could not load conversations", error);
+          inboxStatus.textContent = "Inbox unavailable. Confirm the setup SQL and admin email.";
+        });
+        conversationTimer = window.setInterval(() => {
+          refreshConversations().catch((error) => console.error("Inbox refresh failed", error));
+        }, 8000);
+        messageTimer = window.setInterval(() => {
+          refreshThread().catch((error) => console.error("Thread refresh failed", error));
+        }, 3000);
+      }
+
+      async function handleMagicLink() {
+        const hash = new URLSearchParams(location.hash.slice(1));
+        const accessToken = hash.get("access_token");
+        const refreshToken = hash.get("refresh_token");
+        if (!accessToken || !refreshToken) return false;
+        const expiresIn = Number(hash.get("expires_in") || 3600);
+        saveSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+          expires_at: Date.now() / 1000 + expiresIn
+        });
+        history.replaceState(null, "", location.pathname);
+        await getUser();
+        setSignedIn();
+        return true;
+      }
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = document.getElementById("loginButton");
+        const email = document.getElementById("email").value.trim();
+        button.disabled = true;
+        loginError.textContent = "";
+        loginStatus.textContent = "Sending sign-in link…";
+        try {
+          const redirect = `${location.origin}${location.pathname}`;
+          await authRequest(`otp?redirect_to=${encodeURIComponent(redirect)}`, {
+            email,
+            create_user: true
+          });
+          loginStatus.textContent = "Check your email and open the sign-in link on this device.";
+        } catch (error) {
+          console.error("Could not request operator sign-in", error);
+          loginStatus.textContent = "";
+          loginError.textContent = "Couldn't send a sign-in link. Check the email and Supabase setup.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      conversationList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-id]");
+        if (button) selectConversation(button.dataset.id);
+      });
+
+      replyForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const body = replyInput.value.trim();
+        if (!body || !selectedConversation || !activeUser) return;
+        replyButton.disabled = true;
+        threadError.textContent = "";
+        try {
+          await api("pc_chat_messages", {
+            method: "POST",
+            body: [{
+              conversation_id: selectedConversation,
+              sender: "operator",
+              sender_id: activeUser.id,
+              body
+            }]
+          });
+          replyInput.value = "";
+          await refreshThread();
+        } catch (error) {
+          console.error("Could not send operator reply", error);
+          threadError.textContent = "Your reply wasn't sent. Check the connection and try again.";
+        } finally {
+          replyButton.disabled = false;
+        }
+      });
+
+      document.getElementById("signOut").addEventListener("click", async () => {
+        try {
+          const current = await ensureSession();
+          await fetch(`${config.supabaseUrl}/auth/v1/logout`, {
+            method: "POST",
+            headers: {
+              apikey: config.publishableKey,
+              Authorization: `Bearer ${current.access_token}`
+            }
+          });
+        } catch (error) {
+          console.error("Sign-out request failed", error);
+        } finally {
+          localStorage.removeItem(authKey);
+          location.reload();
+        }
+      });
+
+      (async () => {
+        try {
+          if (await handleMagicLink()) return;
+          loadSession();
+          if (!session) return;
+          await getUser();
+          setSignedIn();
+        } catch (error) {
+          console.error("Could not restore operator session", error);
+          localStorage.removeItem(authKey);
+          session = null;
+          loginError.textContent = "Your sign-in link may have expired. Request a new one.";
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

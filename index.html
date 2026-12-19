@@ -281,8 +281,8 @@
     }
 
     function openChat(){chatPanel.classList.add('open');chatLauncher.setAttribute('aria-expanded','true');if(!chatMessages.dataset.started){chatMessages.dataset.started='yes';addChatMessage(chatText('Hello! How can I help you today?','مرحباً! كيف يمكنني مساعدتك اليوم؟'));}}
-    chatLauncher.addEventListener('click',()=>{chatPanel.classList.contains('open')?chatPanel.classList.remove('open'):openChat();if(!chatPanel.classList.contains('open'))chatLauncher.setAttribute('aria-expanded','false')});
-    chatClose.addEventListener('click',()=>{chatPanel.classList.remove('open');chatLauncher.setAttribute('aria-expanded','false');chatLauncher.focus()});
+    chatLauncher.addEventListener('click',()=>{const isOpen=chatPanel.classList.toggle('open');chatLauncher.setAttribute('aria-expanded',String(isOpen));chatLauncher.setAttribute('aria-label',chatText(isOpen?'Close chat':'Open chat',isOpen?'إغلاق المحادثة':'افتح المحادثة'));if(isOpen&&!chatMessages.dataset.started){chatMessages.dataset.started='yes';addChatMessage(chatText('Hello! How can I help you today?','مرحباً! كيف يمكنني مساعدتك اليوم؟'))}});
+    chatClose.addEventListener('click',()=>{chatPanel.classList.remove('open');chatLauncher.setAttribute('aria-expanded','false');chatLauncher.setAttribute('aria-label',chatText('Open chat','افتح المحادثة'));chatLauncher.focus()});
     chatOptions.addEventListener('click',(event)=>{const button=event.target.closest('[data-answer]');if(!button)return;addChatMessage(button.textContent.trim(),'user');const answer=plannedAnswer(button.dataset.answer);if(answer)addChatMessage(answer,'bot')});
     chatForm.addEventListener('submit',(event)=>{event.preventDefault();const question=chatInput.value.trim();if(!question)return;addChatMessage(question,'user');chatInput.value='';window.setTimeout(()=>addChatMessage(answerQuestion(question),'bot'),180)});
 

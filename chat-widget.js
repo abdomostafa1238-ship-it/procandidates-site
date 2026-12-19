@@ -9,8 +9,7 @@
   const options = document.getElementById("chatOptions");
   const status = document.getElementById("chatStatus");
   const header = panel.querySelector(".chat-header");
-  const positionKey = "pc-chat-position";
-  const launcherPositionKey = "pc-chat-launcher-position";
+  const groupPositionKey = "pc-chat-group-position";
   let launcherWasDragged = false;
   const sessionKey = "pc-chat-auth";
   const conversationKey = "pc-chat-conversation";
@@ -20,42 +19,103 @@
   let messageIds = new Set();
   let busy = false;
 
-  function clampPosition(element, left, top) {
+  function clampGroup(panelLeft, panelTop, launcherLeft, launcherTop) {
     const margin = 8;
+    const minX = Math.max(margin - panelLeft, margin - launcherLeft);
+    const maxX = Math.min(
+      window.innerWidth - panel.offsetWidth - margin - panelLeft,
+      window.innerWidth - launcher.offsetWidth - margin - launcherLeft
+    );
+    const minY = Math.max(margin - panelTop, margin - launcherTop);
+    const maxY = Math.min(
+      window.innerHeight - panel.offsetHeight - margin - panelTop,
+      window.innerHeight - launcher.offsetHeight - margin - launcherTop
+    );
+    const shiftX = Math.min(maxX, Math.max(minX, 0));
+    const shiftY = Math.min(maxY, Math.max(minY, 0));
     return {
-      left: Math.max(margin, Math.min(left, window.innerWidth - element.offsetWidth - margin)),
-      top: Math.max(margin, Math.min(top, window.innerHeight - element.offsetHeight - margin))
+      panelLeft: panelLeft + shiftX,
+      panelTop: panelTop + shiftY,
+      launcherLeft: launcherLeft + shiftX,
+      launcherTop: launcherTop + shiftY
     };
   }
 
-  function setPosition(element, left, top) {
-    const position = clampPosition(element, left, top);
-    element.style.left = `${position.left}px`;
-    element.style.top = `${position.top}px`;
-    element.style.right = "auto";
-    element.style.bottom = "auto";
+  function applyGroupPosition(panelLeft, panelTop, launcherLeft, launcherTop) {
+    const position = clampGroup(panelLeft, panelTop, launcherLeft, launcherTop);
+    for (const [element, left, top] of [
+      [panel, position.panelLeft, position.panelTop],
+      [launcher, position.launcherLeft, position.launcherTop]
+    ]) {
+      element.style.left = `${left}px`;
+      element.style.top = `${top}px`;
+      element.style.right = "auto";
+      element.style.bottom = "auto";
+    }
   }
 
-  function enableDragging(element, handle, storageKey, ignoreButtons) {
-    let dragState = null;
+  function currentGroupPosition() {
+    const panelRect = panel.getBoundingClientRect();
+    const launcherRect = launcher.getBoundingClientRect();
+    return {
+      panelLeft: panelRect.left,
+      panelTop: panelRect.top,
+      launcherLeft: launcherRect.left,
+      launcherTop: launcherRect.top
+    };
+  }
+
+  const defaultPanelRect = panel.getBoundingClientRect();
+  const defaultLauncherRect = launcher.getBoundingClientRect();
+  const defaultOffsetX = defaultPanelRect.left - defaultLauncherRect.left;
+  const defaultOffsetY = defaultPanelRect.top - defaultLauncherRect.top;
+  let savedGroup = null;
+  try {
+    savedGroup = JSON.parse(localStorage.getItem(groupPositionKey) || "null");
+  } catch {
+    localStorage.removeItem(groupPositionKey);
+  }
+
+  if (
+    Number.isFinite(savedGroup?.panelLeft) && Number.isFinite(savedGroup?.panelTop) &&
+    Number.isFinite(savedGroup?.launcherLeft) && Number.isFinite(savedGroup?.launcherTop)
+  ) {
+    applyGroupPosition(savedGroup.panelLeft, savedGroup.panelTop, savedGroup.launcherLeft, savedGroup.launcherTop);
+  } else {
+    let nextPanelLeft = defaultPanelRect.left;
+    let nextPanelTop = defaultPanelRect.top;
+    let nextLauncherLeft = defaultLauncherRect.left;
+    let nextLauncherTop = defaultLauncherRect.top;
     try {
-      const savedPosition = JSON.parse(localStorage.getItem(storageKey) || "null");
-      if (Number.isFinite(savedPosition?.left) && Number.isFinite(savedPosition?.top)) {
-        setPosition(element, savedPosition.left, savedPosition.top);
+      const savedLauncher = JSON.parse(localStorage.getItem("pc-chat-launcher-position") || "null");
+      const savedPanel = JSON.parse(localStorage.getItem("pc-chat-position") || "null");
+      if (Number.isFinite(savedLauncher?.left) && Number.isFinite(savedLauncher?.top)) {
+        nextLauncherLeft = savedLauncher.left;
+        nextLauncherTop = savedLauncher.top;
+        nextPanelLeft = nextLauncherLeft + defaultOffsetX;
+        nextPanelTop = nextLauncherTop + defaultOffsetY;
+      } else if (Number.isFinite(savedPanel?.left) && Number.isFinite(savedPanel?.top)) {
+        nextPanelLeft = savedPanel.left;
+        nextPanelTop = savedPanel.top;
+        nextLauncherLeft = nextPanelLeft - defaultOffsetX;
+        nextLauncherTop = nextPanelTop - defaultOffsetY;
       }
     } catch {
-      localStorage.removeItem(storageKey);
+      localStorage.removeItem("pc-chat-launcher-position");
+      localStorage.removeItem("pc-chat-position");
     }
+    applyGroupPosition(nextPanelLeft, nextPanelTop, nextLauncherLeft, nextLauncherTop);
+  }
 
+  function enableGroupDragging(element, handle, ignoreButtons) {
+    let dragState = null;
     handle.addEventListener("pointerdown", (event) => {
       if (event.button !== 0 || (ignoreButtons && event.target.closest("button"))) return;
-      const rect = element.getBoundingClientRect();
       dragState = {
         pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
-        left: rect.left,
-        top: rect.top,
+        ...currentGroupPosition(),
         moved: false
       };
       handle.classList.add("dragging");
@@ -69,7 +129,12 @@
       const dy = event.clientY - dragState.startY;
       if (Math.abs(dx) + Math.abs(dy) > 4) dragState.moved = true;
       if (dragState.moved) {
-        setPosition(element, dragState.left + dx, dragState.top + dy);
+        applyGroupPosition(
+          dragState.panelLeft + dx,
+          dragState.panelTop + dy,
+          dragState.launcherLeft + dx,
+          dragState.launcherTop + dy
+        );
         event.preventDefault();
       }
     });
@@ -78,8 +143,7 @@
       if (!dragState || (event && dragState.pointerId !== event.pointerId)) return;
       handle.classList.remove("dragging");
       if (event && handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
-      const rect = element.getBoundingClientRect();
-      localStorage.setItem(storageKey, JSON.stringify({ left: rect.left, top: rect.top }));
+      localStorage.setItem(groupPositionKey, JSON.stringify(currentGroupPosition()));
       if (element === launcher && dragState.moved) launcherWasDragged = true;
       dragState = null;
     }
@@ -88,15 +152,11 @@
     handle.addEventListener("pointercancel", stopDragging);
   }
 
-  enableDragging(panel, header, positionKey, true);
-  enableDragging(launcher, launcher, launcherPositionKey, false);
+  enableGroupDragging(panel, header, true);
+  enableGroupDragging(launcher, launcher, false);
   window.addEventListener("resize", () => {
-    for (const element of [panel, launcher]) {
-      if (element.style.left && element.style.top) {
-        const rect = element.getBoundingClientRect();
-        setPosition(element, rect.left, rect.top);
-      }
-    }
+    const position = currentGroupPosition();
+    applyGroupPosition(position.panelLeft, position.panelTop, position.launcherLeft, position.launcherTop);
   });
 
   if (!config || !config.supabaseUrl || !config.publishableKey) {

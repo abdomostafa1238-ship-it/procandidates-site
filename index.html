@@ -14,7 +14,7 @@
     a{color:inherit}
     .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
     .topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
-    .brand{font-weight:800;font-size:1.15rem;letter-spacing:-.04em;text-decoration:none}.brand span{color:var(--lime)}
+    .brand{display:inline-flex;align-items:center;text-decoration:none}.brand img{display:block;width:220px;height:auto}
     nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;color:var(--muted);font-size:.92rem}nav a:hover,nav a:focus-visible{color:var(--lime)}
     button,.button{border:1px solid var(--lime);border-radius:999px;background:var(--lime);color:#15200a;padding:11px 18px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
     .language{background:transparent;color:var(--ink);border-color:var(--line);padding:8px 14px}
@@ -39,12 +39,12 @@
     [dir="rtl"]{font-family:Tahoma,Arial,sans-serif}[dir="rtl"] .eyebrow{letter-spacing:0}[dir="rtl"] .note{border-left:0;border-right:3px solid var(--lime);padding:4px 18px 4px 0}
     :focus-visible{outline:3px solid #e6ff99;outline-offset:3px}
     @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid,.application-questions{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
-    @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 28px))}.topbar{padding:16px 0}.brand{font-size:1rem}.language{padding:7px 10px}.hero{padding-top:52px}}
+    @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 28px))}.topbar{padding:16px 0}.brand img{width:190px}.language{padding:7px 10px}.hero{padding-top:52px}}
   </style>
 </head>
 <body>
   <header class="wrap topbar">
-    <a class="brand" href="#top" aria-label="ProCandidates home">Pro<span>Candidates</span></a>
+    <a class="brand" href="#top" aria-label="ProCandidates home"><img src="assets/procandidates-logo.svg" alt="" width="720" height="160"></a>
     <nav aria-label="Main navigation">
       <a class="nav-link" href="#program" data-en="Program" data-ar="البرنامج">Program</a>
       <a class="nav-link" href="#approach" data-en="How it works" data-ar="طريقتنا">How it works</a>

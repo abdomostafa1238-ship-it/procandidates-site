@@ -102,8 +102,16 @@
           headers: { apikey: config.publishableKey, "Content-Type": "application/json" },
           body: JSON.stringify(body)
         });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.msg || result.message || "Sign-in failed");
+        const responseText = await response.text();
+        let result = {};
+        if (responseText) {
+          try { result = JSON.parse(responseText); }
+          catch { result = { message: responseText }; }
+        }
+        if (!response.ok) {
+          const detail = result.msg || result.message || result.error_description || result.error || `HTTP ${response.status}`;
+          throw new Error(String(detail).slice(0, 240));
+        }
         return result;
       }
 
@@ -285,7 +293,7 @@
         } catch (error) {
           console.error("Could not request operator sign-in", error);
           loginStatus.textContent = "";
-          loginError.textContent = "Couldn't send a sign-in link. Check the email and Supabase setup.";
+          loginError.textContent = `Couldn't send a sign-in link: ${error.message}`;
         } finally {
           button.disabled = false;
         }

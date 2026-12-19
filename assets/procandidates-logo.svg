@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-labelledby="title desc">
+  <title id="title">ProCandidates</title>
+  <desc id="desc">A lime speech bubble with an ascending path, beside the ProCandidates wordmark.</desc>
+  <path d="M45 31h72c9 0 16 7 16 16v49c0 9-7 16-16 16H82l-25 20v-20H45c-9 0-16-7-16-16V47c0-9 7-16 16-16Z" fill="none" stroke="#c8f34a" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <path d="m49 88 18-18 15 10 27-27m-13 0h13v13" fill="none" stroke="#f4f4ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <text x="162" y="87" fill="#f4f4ed" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="48" font-weight="800" letter-spacing="-2.5">Pro<tspan fill="#c8f34a">Candidates</tspan></text>
+  <text x="166" y="121" fill="#b7c0b7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="650" letter-spacing="3.2">CX SKILLS · CAREER GROWTH</text>
+</svg>

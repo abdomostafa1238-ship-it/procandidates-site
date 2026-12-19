@@ -30,6 +30,7 @@
     .section-head{max-width:700px;margin-bottom:30px}.section-head h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.num{color:var(--lime);font-weight:800;font-size:.88rem}.card h3{margin:12px 0 8px;font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{border-left:3px solid var(--lime);padding:4px 0 4px 18px;color:var(--muted)}
+    .plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.plan-card{background:linear-gradient(145deg,#20291b,#151a16 66%);border:1px solid #3b4736;border-radius:20px;padding:26px}.plan-card h3{margin:8px 0;font-size:1.35rem}.plan-card>p{color:var(--muted);margin:0}.plan-card h4{margin:22px 0 8px;font-size:.95rem}.plan-benefits{list-style:none;padding:0;margin:0;display:grid;gap:9px}.plan-benefits li{display:flex;gap:10px;color:var(--muted)}.plan-benefits li::before{content:"✓";color:var(--lime);font-weight:800}
     .faq{max-width:820px}.faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);margin:10px 0 0}
     .application-questions{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
     .application-questions li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -38,7 +39,7 @@
     footer{padding:28px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     [dir="rtl"]{font-family:Tahoma,Arial,sans-serif}[dir="rtl"] .eyebrow{letter-spacing:0}[dir="rtl"] .note{border-left:0;border-right:3px solid var(--lime);padding:4px 18px 4px 0}
     :focus-visible{outline:3px solid #e6ff99;outline-offset:3px}
-    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid,.application-questions{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid,.application-questions{grid-template-columns:1fr}.two-col,.plans-grid{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
     @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 28px))}.topbar{padding:16px 0}.brand img{width:190px}.language{padding:7px 10px}.hero{padding-top:52px}}
   </style>
 </head>
@@ -48,6 +49,7 @@
     <nav aria-label="Main navigation">
       <a class="nav-link" href="#program" data-en="Program" data-ar="البرنامج">Program</a>
       <a class="nav-link" href="#approach" data-en="How it works" data-ar="طريقتنا">How it works</a>
+      <a class="nav-link" href="#plans" data-en="Plans" data-ar="الخطط">Plans</a>
       <a class="nav-link" href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
       <a class="nav-link" href="#apply" data-en="Apply" data-ar="التقديم">Apply</a>
       <button class="language" id="languageToggle" type="button" aria-label="Switch to Arabic">العربية</button>
@@ -99,6 +101,41 @@
           <div class="card"><div class="num" data-en="Honest expectations" data-ar="توقعات واقعية">Honest expectations</div><h3 data-en="Preparation, not a job guarantee" data-ar="استعداد مهني وليس ضماناً للتوظيف">Preparation, not a job guarantee</h3><p data-en="Training can help you prepare for CX/CS roles. Hiring decisions belong to employers; participation does not guarantee an interview, placement, or job." data-ar="يساعدك التدريب على الاستعداد لوظائف تجربة العملاء وخدمتهم. قرارات التوظيف تتخذها الشركات، ولا تضمن المشاركة مقابلة أو وظيفة.">Training can help you prepare for CX/CS roles. Hiring decisions belong to employers; participation does not guarantee an interview, placement, or job.</p></div>
         </div>
         <p class="note" style="margin-top:20px" data-en="Program length, schedule, fees, and enrollment dates will be published once confirmed." data-ar="سيتم الإعلان عن مدة البرنامج ومواعيده ورسومه وتواريخ التسجيل بعد تأكيدها.">Program length, schedule, fees, and enrollment dates will be published once confirmed.</p>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" data-en="Choose your focus" data-ar="اختر مجال تركيزك">Choose your focus</div>
+          <h2 data-en="Plans built around your next step." data-ar="خطط تساعدك على خطوتك القادمة.">Plans built around your next step.</h2>
+          <p data-en="Choose a learning path that matches the skills you want to strengthen. Plan details and availability will be confirmed before enrollment." data-ar="اختر مساراً تعليمياً يناسب المهارات التي ترغب في تطويرها. سيتم تأكيد تفاصيل الخطط وتوفرها قبل التسجيل.">Choose a learning path that matches the skills you want to strengthen. Plan details and availability will be confirmed before enrollment.</p>
+        </div>
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div class="num" data-en="PLAN 01" data-ar="الخطة ٠١">PLAN 01</div>
+            <h3 data-en="Language Improvement + Interview Preparation" data-ar="تطوير اللغة والاستعداد للمقابلات">Language Improvement + Interview Preparation</h3>
+            <p data-en="Build confidence communicating in English for customer-facing work, then practise presenting your strengths in interviews." data-ar="عزّز ثقتك في التواصل باللغة الإنجليزية لوظائف التعامل مع العملاء، ثم تدرّب على عرض نقاط قوتك في المقابلات.">Build confidence communicating in English for customer-facing work, then practise presenting your strengths in interviews.</p>
+            <h4 data-en="Benefits" data-ar="الفوائد">Benefits</h4>
+            <ul class="plan-benefits">
+              <li data-en="Practise clear spoken English and useful customer-service vocabulary." data-ar="تدرّب على التحدث بوضوح باللغة الإنجليزية واستخدام مفردات خدمة العملاء.">Practise clear spoken English and useful customer-service vocabulary.</li>
+              <li data-en="Learn to structure interview answers and explain your experience with confidence." data-ar="تعلّم تنظيم إجابات المقابلات وشرح خبراتك بثقة.">Learn to structure interview answers and explain your experience with confidence.</li>
+              <li data-en="Use guided speaking and mock-interview practice to identify what to improve next." data-ar="استخدم تدريبات المحادثة والمقابلات التجريبية لتحديد ما تحتاج إلى تطويره.">Use guided speaking and mock-interview practice to identify what to improve next.</li>
+            </ul>
+          </article>
+          <article class="plan-card">
+            <div class="num" data-en="PLAN 02" data-ar="الخطة ٠٢">PLAN 02</div>
+            <h3 data-en="Skills-Focused Interview Preparation" data-ar="الاستعداد للمقابلات والتركيز على المهارات">Skills-Focused Interview Preparation</h3>
+            <p data-en="Prepare to explain and demonstrate the CX and customer-service skills employers ask about through focused questions and realistic scenarios." data-ar="استعد لشرح وإظهار مهارات تجربة العملاء وخدمة العملاء التي يبحث عنها أصحاب العمل، من خلال أسئلة مركزة ومواقف واقعية.">Prepare to explain and demonstrate the CX and customer-service skills employers ask about through focused questions and realistic scenarios.</p>
+            <h4 data-en="Benefits" data-ar="الفوائد">Benefits</h4>
+            <ul class="plan-benefits">
+              <li data-en="Practise describing active listening, empathy, communication, and problem-solving with examples." data-ar="تدرّب على شرح الاستماع الفعّال والتعاطف والتواصل وحل المشكلات باستخدام أمثلة.">Practise describing active listening, empathy, communication, and problem-solving with examples.</li>
+              <li data-en="Work through common customer-service interview questions and role-play scenarios." data-ar="تدرّب على أسئلة مقابلات خدمة العملاء الشائعة وتمثيل مواقف عملية.">Work through common customer-service interview questions and role-play scenarios.</li>
+              <li data-en="Get focused feedback to make your answers clearer, more relevant, and better structured." data-ar="احصل على ملاحظات تساعدك على جعل إجاباتك أوضح وأكثر ارتباطاً بالوظيفة وتنظيماً.">Get focused feedback to make your answers clearer, more relevant, and better structured.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note" style="margin-top:20px" data-en="These are proposed learning plans, not a job-placement guarantee. Fees, duration, and schedule will be shared once confirmed." data-ar="هذه خطط تعليمية مقترحة ولا تضمن الحصول على وظيفة. سيتم الإعلان عن الرسوم والمدة والجدول بعد تأكيدها.">These are proposed learning plans, not a job-placement guarantee. Fees, duration, and schedule will be shared once confirmed.</p>
       </div>
     </section>
 

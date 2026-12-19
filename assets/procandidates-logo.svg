@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-labelledby="title desc">
   <title id="title">ProCandidates</title>
-  <desc id="desc">A lime speech bubble with an ascending path, beside the ProCandidates wordmark.</desc>
-  <path d="M45 31h72c9 0 16 7 16 16v49c0 9-7 16-16 16H82l-25 20v-20H45c-9 0-16-7-16-16V47c0-9 7-16 16-16Z" fill="none" stroke="#c8f34a" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
-  <path d="m49 88 18-18 15 10 27-27m-13 0h13v13" fill="none" stroke="#f4f4ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <desc id="desc">A graduation cap above a checked briefcase, representing practical training for CX careers.</desc>
+  <path d="m68 24 55 27-55 27-55-27 55-27Z" fill="#c8f34a"/>
+  <path d="M31 58v16c0 12 16 20 37 20s37-8 37-20V58" fill="none" stroke="#f4f4ed" stroke-linecap="round" stroke-width="5"/>
+  <path d="M123 51v24" fill="none" stroke="#c8f34a" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="123" cy="79" r="4" fill="#c8f34a"/>
+  <rect x="41" y="101" width="54" height="35" rx="6" fill="none" stroke="#f4f4ed" stroke-width="4"/>
+  <path d="M55 101v-7c0-5 4-9 9-9h8c5 0 9 4 9 9v7M55 119l9 8 17-19" fill="none" stroke="#c8f34a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
   <text x="162" y="87" fill="#f4f4ed" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="48" font-weight="800" letter-spacing="-2.5">Pro<tspan fill="#c8f34a">Candidates</tspan></text>
-  <text x="166" y="121" fill="#b7c0b7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="650" letter-spacing="3.2">CX SKILLS · CAREER GROWTH</text>
+  <text x="166" y="121" fill="#b7c0b7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="650" letter-spacing="3.2">TRAINING FOR CX CAREERS</text>
 </svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-labelledby="title desc">
+  <title id="title">ProCandidates</title>
+  <desc id="desc">A custom P monogram shaped like a conversation mark, with a rising path for CX skills and career progress.</desc>
+  <defs>
+    <linearGradient id="pc-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7ff70"/>
+      <stop offset="1" stop-color="#b3e844"/>
+    </linearGradient>
+  </defs>
+  <path d="M26 139V22h55c33 0 54 18 54 47 0 28-21 47-54 47H58v23H26Z" fill="url(#pc-mark)"/>
+  <path d="M99 101 121 119l-7-27Z" fill="#b3e844"/>
+  <path d="M58 50v38h23c14 0 22-6 22-19S95 50 81 50H58Z" fill="#101311"/>
+  <path d="m63 78 8-8 7 5 13-15m-7 0h7v7" fill="none" stroke="#f4f4ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="63" cy="78" r="3" fill="#c8f34a"/>
+  <text x="162" y="87" fill="#f4f4ed" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="48" font-weight="760" letter-spacing="-2.2">Pro<tspan fill="#c8f34a">Candidates</tspan></text>
+  <text x="166" y="121" fill="#b7c0b7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="650" letter-spacing="3">CX CAREER TRAINING</text>
+</svg>

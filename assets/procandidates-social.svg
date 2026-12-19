@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">ProCandidates social logo</title>
+  <desc id="desc">A lime graduation cap above a checked briefcase on a dark green background, representing training for careers.</desc>
+  <rect width="1024" height="1024" fill="#101311"/>
+  <circle cx="512" cy="512" r="430" fill="#171c18" stroke="#303831" stroke-width="8"/>
+  <path d="m512 187 239 119-239 119-239-119 239-119Z" fill="#c8f34a"/>
+  <path d="M341 351v75c0 47 76 81 171 81s171-34 171-81v-75" fill="none" stroke="#f4f4ed" stroke-linecap="round" stroke-width="22"/>
+  <path d="M751 306v112" fill="none" stroke="#c8f34a" stroke-linecap="round" stroke-width="20"/>
+  <circle cx="751" cy="439" r="15" fill="#c8f34a"/>
+  <rect x="335" y="539" width="354" height="224" rx="34" fill="none" stroke="#f4f4ed" stroke-width="24"/>
+  <path d="M432 539v-45c0-27 22-49 49-49h62c27 0 49 22 49 49v45M426 645l64 57 118-130" fill="none" stroke="#c8f34a" stroke-linecap="round" stroke-linejoin="round" stroke-width="27"/>
+</svg>

@@ -31,11 +31,14 @@
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.num{color:var(--lime);font-weight:800;font-size:.88rem}.card h3{margin:12px 0 8px;font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{border-left:3px solid var(--lime);padding:4px 0 4px 18px;color:var(--muted)}
     .faq{max-width:820px}.faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);margin:10px 0 0}
+    .application-questions{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .application-questions li{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+    .application-questions p{margin:0;color:var(--ink)}
     .contact{background:linear-gradient(120deg,#1d2817,#151a16);border:1px solid #35422c;border-radius:24px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:26px}.contact p{color:var(--muted);margin:8px 0 0;max-width:620px}
     footer{padding:28px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     [dir="rtl"]{font-family:Tahoma,Arial,sans-serif}[dir="rtl"] .eyebrow{letter-spacing:0}[dir="rtl"] .note{border-left:0;border-right:3px solid var(--lime);padding:4px 18px 4px 0}
     :focus-visible{outline:3px solid #e6ff99;outline-offset:3px}
-    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid,.application-questions{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
     @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 28px))}.topbar{padding:16px 0}.brand{font-size:1rem}.language{padding:7px 10px}.hero{padding-top:52px}}
   </style>
 </head>
@@ -46,6 +49,7 @@
       <a class="nav-link" href="#program" data-en="Program" data-ar="البرنامج">Program</a>
       <a class="nav-link" href="#approach" data-en="How it works" data-ar="طريقتنا">How it works</a>
       <a class="nav-link" href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+      <a class="nav-link" href="#apply" data-en="Apply" data-ar="التقديم">Apply</a>
       <button class="language" id="languageToggle" type="button" aria-label="Switch to Arabic">العربية</button>
     </nav>
   </header>
@@ -58,7 +62,7 @@
         <p class="lead" data-en="Build practical communication and customer-support skills through structured learning and realistic practice. Designed for people preparing for customer-facing roles in Egypt." data-ar="طوّر مهارات التواصل وخدمة العملاء من خلال تعلّم منظم وتدريبات واقعية. البرنامج موجّه لمن يستعدون لوظائف التعامل مع العملاء في مصر.">Build practical communication and customer-support skills through structured learning and realistic practice. Designed for people preparing for customer-facing roles in Egypt.</p>
         <div class="actions">
           <a class="button" href="#program" data-en="Explore the learning path" data-ar="اكتشف مسار التعلّم">Explore the learning path</a>
-          <a class="button secondary" href="#contact" data-en="Enrollment updates" data-ar="تحديثات التسجيل">Enrollment updates</a>
+          <a class="button secondary" href="#apply" data-en="Course applications" data-ar="التقديم للدورة">Course applications</a>
         </div>
       </div>
       <aside class="hero-card" aria-label="Program overview">
@@ -95,6 +99,37 @@
           <div class="card"><div class="num" data-en="Honest expectations" data-ar="توقعات واقعية">Honest expectations</div><h3 data-en="Preparation, not a job guarantee" data-ar="استعداد مهني وليس ضماناً للتوظيف">Preparation, not a job guarantee</h3><p data-en="Training can help you prepare for CX/CS roles. Hiring decisions belong to employers; participation does not guarantee an interview, placement, or job." data-ar="يساعدك التدريب على الاستعداد لوظائف تجربة العملاء وخدمتهم. قرارات التوظيف تتخذها الشركات، ولا تضمن المشاركة مقابلة أو وظيفة.">Training can help you prepare for CX/CS roles. Hiring decisions belong to employers; participation does not guarantee an interview, placement, or job.</p></div>
         </div>
         <p class="note" style="margin-top:20px" data-en="Program length, schedule, fees, and enrollment dates will be published once confirmed." data-ar="سيتم الإعلان عن مدة البرنامج ومواعيده ورسومه وتواريخ التسجيل بعد تأكيدها.">Program length, schedule, fees, and enrollment dates will be published once confirmed.</p>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" data-en="Join the course" data-ar="انضم إلى الدورة">Join the course</div>
+          <h2 data-en="Interested in applying?" data-ar="هل ترغب في التقديم؟">Interested in applying?</h2>
+          <p data-en="The application will ask for the information below. The Google Form is not connected yet, so this page cannot accept applications until its link is added." data-ar="ستطلب استمارة التقديم المعلومات التالية. لم يتم ربط نموذج Google بعد، لذلك لا يمكن إرسال طلب من هذه الصفحة حتى إضافة رابطه.">The application will ask for the information below. The Google Form is not connected yet, so this page cannot accept applications until its link is added.</p>
+        </div>
+        <ol class="application-questions">
+          <li><span class="num">01</span><p data-en="What name would you like us to use? (Required)" data-ar="ما الاسم الذي تفضّل أن نستخدمه؟ (إلزامي)">What name would you like us to use? (Required)</p></li>
+          <li><span class="num">02</span><p data-en="What email address or WhatsApp number can we use to contact you? (Required)" data-ar="ما البريد الإلكتروني أو رقم واتساب الذي يمكننا التواصل معك من خلاله؟ (إلزامي)">What email address or WhatsApp number can we use to contact you? (Required)</p></li>
+          <li><span class="num">03</span><p data-en="Which city or governorate are you in? (Optional)" data-ar="في أي مدينة أو محافظة تقيم؟ (اختياري)">Which city or governorate are you in? (Optional)</p></li>
+          <li><span class="num">04</span><p data-en="Why are you interested in CX/customer service, and what do you hope to learn? (Required)" data-ar="لماذا تهتم بتجربة العملاء أو خدمة العملاء، وما الذي تأمل أن تتعلمه؟ (إلزامي)">Why are you interested in CX/customer service, and what do you hope to learn? (Required)</p></li>
+          <li><span class="num">05</span><p data-en="Have you worked in customer service or another customer-facing role? If yes, briefly describe your experience. (Optional)" data-ar="هل سبق أن عملت في خدمة العملاء أو وظيفة تتعامل مع العملاء؟ إذا كانت الإجابة نعم، صف خبرتك باختصار. (اختياري)">Have you worked in customer service or another customer-facing role? If yes, briefly describe your experience. (Optional)</p></li>
+          <li><span class="num">06</span><p data-en="Which languages can you use with customers, and how comfortable are you communicating in English? (Required)" data-ar="ما اللغات التي تستطيع استخدامها مع العملاء، وما مدى ارتياحك للتواصل باللغة الإنجليزية؟ (إلزامي)">Which languages can you use with customers, and how comfortable are you communicating in English? (Required)</p></li>
+          <li><span class="num">07</span><p data-en="Which skills would you most like to practise: active listening, clear communication, written support, problem solving, difficult conversations, or interview preparation? (Required)" data-ar="ما المهارات التي ترغب في التدرب عليها أكثر: الاستماع الفعّال، التواصل الواضح، الدعم الكتابي، حل المشكلات، المحادثات الصعبة، أم الاستعداد للمقابلات؟ (إلزامي)">Which skills would you most like to practise: active listening, clear communication, written support, problem solving, difficult conversations, or interview preparation? (Required)</p></li>
+          <li><span class="num">08</span><p data-en="What days or times are usually convenient for you? (Optional; final schedule is not confirmed)" data-ar="ما الأيام أو الأوقات المناسبة لك عادةً؟ (اختياري؛ لم يتم تأكيد الجدول النهائي)">What days or times are usually convenient for you? (Optional; final schedule is not confirmed)</p></li>
+          <li><span class="num">09</span><p data-en="How did you hear about ProCandidates? (Optional)" data-ar="كيف سمعت عن ProCandidates؟ (اختياري)">How did you hear about ProCandidates? (Optional)</p></li>
+          <li><span class="num">10</span><p data-en="Do you agree that we may use your answers to review your application and contact you about the course? (Required consent)" data-ar="هل توافق على استخدام إجاباتك لمراجعة طلبك والتواصل معك بخصوص الدورة؟ (موافقة إلزامية)">Do you agree that we may use your answers to review your application and contact you about the course? (Required consent)</p></li>
+        </ol>
+        <p class="note" style="margin-top:20px" data-en="Do not request national ID numbers, full home addresses, or sensitive personal details. Before opening applications, explain who can access responses, how they will be used, and how long they will be kept." data-ar="لا تطلبوا الرقم القومي أو عنوان السكن الكامل أو تفاصيل شخصية حساسة. قبل فتح التقديم، وضّحوا من يمكنه الاطلاع على الإجابات وكيف ستُستخدم ومدة الاحتفاظ بها.">Do not request national ID numbers, full home addresses, or sensitive personal details. Before opening applications, explain who can access responses, how they will be used, and how long they will be kept.</p>
+        <div class="contact">
+          <div>
+            <div class="eyebrow" data-en="Application form" data-ar="استمارة التقديم">Application form</div>
+            <h3 data-en="Google Form link coming soon" data-ar="رابط نموذج Google قريباً">Google Form link coming soon</h3>
+            <p data-en="The questions are ready to copy into Google Forms. The form link will be added here when you share it." data-ar="الأسئلة جاهزة للنسخ إلى نماذج Google. سيُضاف رابط الاستمارة هنا عند إرساله.">The questions are ready to copy into Google Forms. The form link will be added here when you share it.</p>
+          </div>
+          <span class="button secondary" aria-disabled="true" data-en="Form link pending" data-ar="بانتظار رابط الاستمارة">Form link pending</span>
+        </div>
       </div>
     </section>
 

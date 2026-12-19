@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="Practical CX and customer service skills training for people preparing for customer-facing careers in Egypt.">
+  <title>ProCandidates | Build your CX career</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101311;--panel:#171c18;--ink:#f4f4ed;--muted:#b7c0b7;--lime:#c8f34a;--line:#303831;--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% -10%,#26321c 0,transparent 36rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+    .brand{font-weight:800;font-size:1.15rem;letter-spacing:-.04em;text-decoration:none}.brand span{color:var(--lime)}
+    nav{display:flex;align-items:center;gap:26px}nav a{text-decoration:none;color:var(--muted);font-size:.92rem}nav a:hover,nav a:focus-visible{color:var(--lime)}
+    button,.button{border:1px solid var(--lime);border-radius:999px;background:var(--lime);color:#15200a;padding:11px 18px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+    .language{background:transparent;color:var(--ink);border-color:var(--line);padding:8px 14px}
+    .hero{padding:94px 0 74px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+    .eyebrow{color:var(--lime);font-weight:750;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem}
+    h1{font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.065em;margin:15px 0 22px;max-width:760px}
+    .lead{max-width:650px;color:var(--muted);font-size:1.15rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+    .hero-card{border:1px solid #3b4736;border-radius:26px;padding:26px;background:linear-gradient(145deg,#20291b,#151a16 66%);box-shadow:0 24px 80px #0005}
+    .hero-card .big{font-size:3.2rem;line-height:1;color:var(--lime);font-weight:800;letter-spacing:-.06em}.hero-card p{color:var(--muted);margin:14px 0 0}
+    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:#d9e2d3;font-size:.82rem}
+    section{padding:68px 0;border-top:1px solid var(--line)}
+    .section-head{max-width:700px;margin-bottom:30px}.section-head h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.num{color:var(--lime);font-weight:800;font-size:.88rem}.card h3{margin:12px 0 8px;font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{border-left:3px solid var(--lime);padding:4px 0 4px 18px;color:var(--muted)}
+    .faq{max-width:820px}.faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);margin:10px 0 0}
+    .contact{background:linear-gradient(120deg,#1d2817,#151a16);border:1px solid #35422c;border-radius:24px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:26px}.contact p{color:var(--muted);margin:8px 0 0;max-width:620px}
+    footer{padding:28px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    [dir="rtl"]{font-family:Tahoma,Arial,sans-serif}[dir="rtl"] .eyebrow{letter-spacing:0}[dir="rtl"] .note{border-left:0;border-right:3px solid var(--lime);padding:4px 18px 4px 0}
+    :focus-visible{outline:3px solid #e6ff99;outline-offset:3px}
+    @media(max-width:780px){.hero{grid-template-columns:1fr;padding:68px 0 52px}.hero-card{max-width:520px}.grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}nav{gap:12px}nav .nav-link{display:none}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:430px){.wrap{width:min(var(--max),calc(100% - 28px))}.topbar{padding:16px 0}.brand{font-size:1rem}.language{padding:7px 10px}.hero{padding-top:52px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="ProCandidates home">Pro<span>Candidates</span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="#program" data-en="Program" data-ar="البرنامج">Program</a>
+      <a class="nav-link" href="#approach" data-en="How it works" data-ar="طريقتنا">How it works</a>
+      <a class="nav-link" href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+      <button class="language" id="languageToggle" type="button" aria-label="Switch to Arabic">العربية</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow" data-en="CX & customer service skills · Egypt" data-ar="مهارات تجربة العملاء وخدمة العملاء · مصر">CX & customer service skills · Egypt</div>
+        <h1 data-en="Get ready for your first CX career." data-ar="استعد لأول خطوة في مسيرتك بخدمة العملاء.">Get ready for your first CX career.</h1>
+        <p class="lead" data-en="Build practical communication and customer-support skills through structured learning and realistic practice. Designed for people preparing for customer-facing roles in Egypt." data-ar="طوّر مهارات التواصل وخدمة العملاء من خلال تعلّم منظم وتدريبات واقعية. البرنامج موجّه لمن يستعدون لوظائف التعامل مع العملاء في مصر.">Build practical communication and customer-support skills through structured learning and realistic practice. Designed for people preparing for customer-facing roles in Egypt.</p>
+        <div class="actions">
+          <a class="button" href="#program" data-en="Explore the learning path" data-ar="اكتشف مسار التعلّم">Explore the learning path</a>
+          <a class="button secondary" href="#contact" data-en="Enrollment updates" data-ar="تحديثات التسجيل">Enrollment updates</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Program overview">
+        <div class="eyebrow" data-en="The goal" data-ar="الهدف">The goal</div>
+        <div class="big" data-en="Practice." data-ar="تدرّب.">Practice.</div>
+        <p data-en="Learn the fundamentals, practise real-world scenarios, and get clear feedback on what to improve next." data-ar="تعلّم الأساسيات، وتدرّب على مواقف واقعية، واحصل على ملاحظات واضحة حول الخطوة التالية للتطوّر.">Learn the fundamentals, practise real-world scenarios, and get clear feedback on what to improve next.</p>
+        <div class="pill-row"><span class="pill" data-en="Communication" data-ar="التواصل">Communication</span><span class="pill" data-en="Problem solving" data-ar="حل المشكلات">Problem solving</span><span class="pill" data-en="Practice" data-ar="التدريب العملي">Practice</span></div>
+      </aside>
+    </div>
+
+    <section id="program">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" data-en="A practical learning path" data-ar="مسار تعلّم عملي">A practical learning path</div>
+          <h2 data-en="Skills you can demonstrate, not just list." data-ar="مهارات تستطيع إثباتها، لا الاكتفاء بذكرها.">Skills you can demonstrate, not just list.</h2>
+          <p data-en="A proposed foundation for the first training cohort. The final curriculum will be shaped with instructors and updated as the program develops." data-ar="هذه نقطة انطلاق مقترحة لأول مجموعة تدريبية. سيُطوّر المنهج النهائي بالتعاون مع المدربين ويُحدّث مع تطوّر البرنامج.">A proposed foundation for the first training cohort. The final curriculum will be shaped with instructors and updated as the program develops.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="num">01</div><h3 data-en="Communicate with care" data-ar="تواصل باهتمام">Communicate with care</h3><p data-en="Practise active listening, clear language, empathy, and asking useful questions." data-ar="تدرّب على الاستماع الفعّال واللغة الواضحة والتعاطف وطرح الأسئلة المفيدة.">Practise active listening, clear language, empathy, and asking useful questions.</p></article>
+          <article class="card"><div class="num">02</div><h3 data-en="Solve customer problems" data-ar="حل مشكلات العملاء">Solve customer problems</h3><p data-en="Work through customer scenarios, service recovery, and structured problem-solving." data-ar="تدرّب على سيناريوهات العملاء ومعالجة المشكلات وتحليلها بطريقة منظمة.">Work through customer scenarios, service recovery, and structured problem-solving.</p></article>
+          <article class="card"><div class="num">03</div><h3 data-en="Build job-ready habits" data-ar="اكتسب عادات مهنية">Build job-ready habits</h3><p data-en="Practise written support, call or chat simulations, feedback, and interview preparation." data-ar="تدرّب على الدعم الكتابي ومحاكاة المكالمات أو المحادثات وتقبّل الملاحظات والاستعداد للمقابلات.">Practise written support, call or chat simulations, feedback, and interview preparation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" data-en="How it works" data-ar="كيف يعمل البرنامج">How it works</div>
+          <h2 data-en="Learn. Practise. Improve." data-ar="تعلّم. تدرّب. تطوّر.">Learn. Practise. Improve.</h2>
+        </div>
+        <div class="two-col">
+          <div class="card"><div class="num" data-en="A clear cycle" data-ar="خطوات واضحة">A clear cycle</div><h3 data-en="Small steps, useful feedback" data-ar="خطوات صغيرة وملاحظات مفيدة">Small steps, useful feedback</h3><p data-en="Work on a focused skill, practise it in a realistic scenario, then use feedback to choose what to practise next." data-ar="ركّز على مهارة محددة، وطبّقها في موقف واقعي، ثم استخدم الملاحظات لاختيار ما ستتدرّب عليه لاحقاً.">Work on a focused skill, practise it in a realistic scenario, then use feedback to choose what to practise next.</p></div>
+          <div class="card"><div class="num" data-en="Honest expectations" data-ar="توقعات واقعية">Honest expectations</div><h3 data-en="Preparation, not a job guarantee" data-ar="استعداد مهني وليس ضماناً للتوظيف">Preparation, not a job guarantee</h3><p data-en="Training can help you prepare for CX/CS roles. Hiring decisions belong to employers; participation does not guarantee an interview, placement, or job." data-ar="يساعدك التدريب على الاستعداد لوظائف تجربة العملاء وخدمتهم. قرارات التوظيف تتخذها الشركات، ولا تضمن المشاركة مقابلة أو وظيفة.">Training can help you prepare for CX/CS roles. Hiring decisions belong to employers; participation does not guarantee an interview, placement, or job.</p></div>
+        </div>
+        <p class="note" style="margin-top:20px" data-en="Program length, schedule, fees, and enrollment dates will be published once confirmed." data-ar="سيتم الإعلان عن مدة البرنامج ومواعيده ورسومه وتواريخ التسجيل بعد تأكيدها.">Program length, schedule, fees, and enrollment dates will be published once confirmed.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow" data-en="Good to know" data-ar="معلومات مهمة">Good to know</div><h2 data-en="Questions, answered plainly." data-ar="إجابات واضحة لأسئلتك.">Questions, answered plainly.</h2></div>
+        <div class="faq">
+          <details><summary data-en="Who is this for?" data-ar="لمن هذا البرنامج؟">Who is this for?</summary><p data-en="People in Egypt who want to build practical skills for entry-level customer experience and customer service work. The exact eligibility criteria will be announced with enrollment details." data-ar="للأشخاص في مصر الراغبين في تطوير مهارات عملية لوظائف المبتدئين في تجربة العملاء وخدمة العملاء. سيتم الإعلان عن شروط المشاركة عند فتح التسجيل.">People in Egypt who want to build practical skills for entry-level customer experience and customer service work. The exact eligibility criteria will be announced with enrollment details.</p></details>
+          <details><summary data-en="Is a job guaranteed after training?" data-ar="هل يضمن التدريب الحصول على وظيفة؟">Is a job guaranteed after training?</summary><p data-en="No. The aim is to help you prepare; employers make their own hiring decisions." data-ar="لا. هدفنا مساعدتك على الاستعداد، أما قرارات التوظيف فتتخذها الشركات.">No. The aim is to help you prepare; employers make their own hiring decisions.</p></details>
+          <details><summary data-en="When does enrollment open?" data-ar="متى يبدأ التسجيل؟">When does enrollment open?</summary><p data-en="Dates and application details are not confirmed yet. Check back here for updates." data-ar="لم يتم تأكيد المواعيد أو تفاصيل التقديم بعد. تابع هذه الصفحة لمعرفة المستجدات.">Dates and application details are not confirmed yet. Check back here for updates.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div><div class="eyebrow" data-en="First cohort · details coming soon" data-ar="المجموعة الأولى · التفاصيل قريباً">First cohort · details coming soon</div><h2 style="margin:8px 0 0" data-en="Your next step starts with practice." data-ar="خطوتك القادمة تبدأ بالتدريب.">Your next step starts with practice.</h2><p data-en="We’re preparing the program. Enrollment dates and a real contact channel will be added here before launch." data-ar="نعمل على تجهيز البرنامج. ستُضاف مواعيد التسجيل ووسيلة تواصل فعلية هنا قبل الإطلاق.">We’re preparing the program. Enrollment dates and a real contact channel will be added here before launch.</p></div>
+        <a class="button" href="#top" data-en="Back to top" data-ar="العودة للأعلى">Back to top</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>ProCandidates · CX/CS Skills Training</span><span data-en="A working brand and draft site; company details to be confirmed." data-ar="اسم وهوية مبدئية وصفحة تجريبية؛ تفاصيل الشركة قيد التأكيد.">A working brand and draft site; company details to be confirmed.</span></footer>
+  <script>
+    const toggle=document.getElementById('languageToggle');
+    let language='en';
+    toggle.addEventListener('click',()=>{
+      language=language==='en'?'ar':'en';
+      document.documentElement.lang=language;
+      document.documentElement.dir=language==='ar'?'rtl':'ltr';
+      document.querySelectorAll('[data-en][data-ar]').forEach((el)=>{el.textContent=el.dataset[language]});
+      toggle.textContent=language==='en'?'العربية':'English';
+      toggle.setAttribute('aria-label',language==='en'?'Switch to Arabic':'Switch to English');
+    });
+  </script>
+</body>
+</html>

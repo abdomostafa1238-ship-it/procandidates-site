@@ -313,23 +313,47 @@
   }
 
   const canned = {
-    plans: [
-      "Plan 1: Language Improvement + Interview Preparation — EGP 800. Plan 2: Skills-Focused Interview Preparation — EGP 300. Our team recommends the best fit after reviewing your application.",
-      "الخطة 1: تطوير اللغة والاستعداد للمقابلات — 800 جنيه. الخطة 2: الاستعداد للمقابلات حسب المهارات — 300 جنيه. يرشح فريقنا الأنسب بعد مراجعة طلبك."
-    ],
-    application: [
-      "Apply through the Google Form and upload the required English voice note. Our team reviews your application and recommends a suitable plan.",
-      "قدّم عبر نموذج Google وارفع التسجيل الصوتي الإنجليزي المطلوب. يراجع فريقنا طلبك ويرشح لك الخطة المناسبة."
-    ],
-    jobs: [
-      "We aim to connect job-ready learners with relevant contact-center opportunities when available. Employers make hiring decisions; a job is not guaranteed.",
-      "نسعى لربط المتدربين المستعدين بفرص مناسبة في مراكز الاتصال عند توفرها. تتخذ الشركات قرارات التوظيف ولا نضمن وظيفة."
-    ],
-    english: [
-      "Plan 1 builds practical English speaking, listening, and reading, plus workplace vocabulary and interview practice.",
-      "تطور الخطة 1 مهارات التحدث والاستماع والقراءة باللغة الإنجليزية، ومفردات العمل والتدرب على المقابلات."
-    ]
+    plans: {
+      en: "Plan 1: Language Improvement + Interview Preparation — EGP 800. Plan 2: Skills-Focused Interview Preparation — EGP 300. Our team recommends the best fit after reviewing your application.",
+      ar: "الخطة 1: تطوير اللغة والاستعداد للمقابلات — 800 جنيه. الخطة 2: الاستعداد للمقابلات حسب المهارات — 300 جنيه. يرشح فريقنا الأنسب بعد مراجعة طلبك."
+    },
+    application: {
+      en: "Apply through the Google Form and upload the required English voice note. Our team reviews your application and recommends a suitable plan.",
+      ar: "قدّم عبر نموذج Google وارفع التسجيل الصوتي الإنجليزي المطلوب. يراجع فريقنا طلبك ويرشح لك الخطة المناسبة."
+    },
+    jobs: {
+      en: "We aim to connect job-ready learners with relevant contact-center opportunities when available. Employers make hiring decisions; a job is not guaranteed.",
+      ar: "نسعى لربط المتدربين المستعدين بفرص مناسبة في مراكز الاتصال عند توفرها. تتخذ الشركات قرارات التوظيف ولا نضمن وظيفة."
+    },
+    english: {
+      en: "Plan 1 builds practical English speaking, listening, and reading, plus workplace vocabulary and interview practice.",
+      ar: "تطور الخطة 1 مهارات التحدث والاستماع والقراءة باللغة الإنجليزية، ومفردات العمل والتدرب على المقابلات."
+    }
   };
+  let quickRepliesLoaded = false;
+  let quickRepliesRequest;
+
+  async function refreshCannedResponses() {
+    if (quickRepliesLoaded) return;
+    if (!quickRepliesRequest) {
+      quickRepliesRequest = (async () => {
+        try {
+          const rows = await databaseRequest("pc_chat_responses?select=key,response_en,response_ar");
+          rows.forEach((row) => {
+            if (canned[row.key]) {
+              canned[row.key] = { en: row.response_en, ar: row.response_ar };
+            }
+          });
+          quickRepliesLoaded = true;
+        } catch (error) {
+          console.error("Could not load saved chat replies; using built-in replies", error);
+        } finally {
+          quickRepliesRequest = null;
+        }
+      })();
+    }
+    await quickRepliesRequest;
+  }
 
   launcher.addEventListener("click", (event) => {
     if (launcherWasDragged) {
@@ -370,8 +394,9 @@
       }
       return;
     }
+    await refreshCannedResponses();
     const answer = canned[button.dataset.answer];
-    if (answer) bubble(text(answer[0], answer[1]), "operator");
+    if (answer) bubble(text(answer.en, answer.ar), "operator");
   });
 
   form.addEventListener("submit", async (event) => {
@@ -398,5 +423,4 @@
     }
   });
 
-  startChat();
 })();

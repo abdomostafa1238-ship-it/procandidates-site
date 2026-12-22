@@ -15,7 +15,7 @@
     .inbox{display:none;grid-template-columns:minmax(230px, .75fr) minmax(0, 1.5fr);gap:16px}.inbox.visible{display:grid}.conversation-list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
     .conversation{background:#101311;color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;width:100%;font-weight:500}.conversation.selected{border-color:var(--lime)}.conversation small{display:block;color:var(--muted);margin-top:4px}
     .thread{display:flex;flex-direction:column;min-height:65vh}.thread-title{padding-bottom:12px;border-bottom:1px solid var(--line)}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:14px 0}
-    .message{max-width:85%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.visitor{align-self:flex-start;background:#20291b;border:1px solid var(--line)}.message.operator{align-self:flex-end;background:var(--lime);color:#15200a}
+    .message{max-width:85%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.visitor{align-self:flex-start;background:#20291b;border:1px solid var(--line)}.message.assistant{align-self:flex-start;background:#20243a;border:1px solid #4c5276}.message.operator{align-self:flex-end;background:var(--lime);color:#15200a}
     .reply{display:flex;gap:8px}.reply input{flex:1}.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.empty{color:var(--muted);padding:20px 0}
     .response-editor{margin-top:16px}.response-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.response-field{min-width:0}.response-field textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#101311;color:var(--ink);font:inherit;padding:11px 12px}.response-field h3{margin:0 0 8px}.response-editor .error{min-height:1.5em}.response-editor .status.error{color:#ffb4a8}
     @media(max-width:700px){main{margin:18px auto}.inbox.visible{grid-template-columns:1fr}.conversation-list{max-height:30vh}.thread{min-height:55vh}.response-grid{grid-template-columns:1fr}}
@@ -38,7 +38,7 @@
     <section id="inbox" class="inbox">
       <aside class="panel">
         <div class="topline">
-          <div><h1>Chat inbox</h1><p class="muted">Customer conversations</p></div>
+          <div><h1>Chat inbox</h1><p class="muted">AI replies appear in each thread. Human handoff requests are marked.</p></div>
           <button type="button" id="signOut">Sign out</button>
         </div>
         <p class="status" id="inboxStatus" role="status"></p>
@@ -289,7 +289,7 @@
           button.type = "button";
           button.className = `conversation${row.id === selectedConversation ? " selected" : ""}`;
           button.dataset.id = row.id;
-          button.textContent = row.human_requested ? "Customer requested a team member" : "Customer conversation";
+          button.textContent = row.human_requested ? "Customer requested a team member" : "AI assistant active";
           const time = document.createElement("small");
           time.textContent = new Date(row.created_at).toLocaleString();
           button.appendChild(time);
@@ -323,7 +323,7 @@
         const row = conversationRows.find((item) => item.id === id);
         threadTitle.textContent = row?.human_requested
           ? "Conversation · human requested"
-          : "Customer conversation";
+          : "Conversation · AI assistant active";
         replyInput.disabled = false;
         replyButton.disabled = false;
         conversationList.querySelectorAll(".conversation").forEach((button) => {

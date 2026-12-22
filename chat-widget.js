@@ -17,6 +17,7 @@
   const conversationKey = "pc-chat-conversation";
   let session;
   let conversationId;
+  let humanRequested = false;
   let pollTimer;
   let messageIds = new Set();
   let busy = false;
@@ -244,9 +245,12 @@
     conversationId = localStorage.getItem(conversationKey);
     if (conversationId) {
       const existing = await databaseRequest(
-        `pc_chat_conversations?id=eq.${encodeURIComponent(conversationId)}&select=id&limit=1`
+        `pc_chat_conversations?id=eq.${encodeURIComponent(conversationId)}&select=id,human_requested&limit=1`
       );
-      if (existing?.length) return conversationId;
+      if (existing?.length) {
+        humanRequested = existing[0].human_requested;
+        return conversationId;
+      }
     }
     const created = await databaseRequest("pc_chat_conversations", {
       method: "POST",
@@ -254,26 +258,33 @@
     });
     if (!created?.[0]?.id) throw new Error("Conversation could not be created");
     conversationId = created[0].id;
+    humanRequested = false;
     localStorage.setItem(conversationKey, conversationId);
     return conversationId;
   }
 
   async function refreshMessages() {
     if (!conversationId) return;
+    const conversations = await databaseRequest(
+      `pc_chat_conversations?id=eq.${encodeURIComponent(conversationId)}&select=human_requested&limit=1`
+    );
+    humanRequested = Boolean(conversations?.[0]?.human_requested);
     const rows = await databaseRequest(
       `pc_chat_messages?conversation_id=eq.${encodeURIComponent(conversationId)}&select=id,sender,body,created_at&order=created_at.asc&limit=150`
     );
     rows.forEach((row) => bubble(row.body, row.sender, row.id));
+    setStatus(humanRequested
+      ? text("Team member requested · replies appear here", "تم طلب عضو من الفريق · ستظهر الردود هنا")
+      : text("AI assistant · ask us anything", "المساعد الذكي · اسألنا عن أي شيء"));
   }
 
   async function startChat() {
     if (busy) return;
     busy = true;
-    setStatus(text("Connecting to the team inbox…", "جارٍ الاتصال بصندوق رسائل الفريق…"));
+    setStatus(text("Connecting to the assistant…", "جارٍ الاتصال بالمساعد…"));
     try {
       await ensureConversation();
       await refreshMessages();
-      setStatus(text("Team inbox · replies appear here", "صندوق الفريق · ستظهر الردود هنا"));
       if (!pollTimer) pollTimer = window.setInterval(() => {
         if (document.visibilityState === "visible") {
           refreshMessages().catch((error) => console.error("Chat refresh failed", error));
@@ -291,7 +302,25 @@
     }
   }
 
-  async function sendMessage(body, requestHuman = true) {
+  async function requestAssistantReply(messageId) {
+    const active = await ensureSession();
+    const response = await fetch(`${config.supabaseUrl}/functions/v1/chat-reply`, {
+      method: "POST",
+      headers: {
+        apikey: config.publishableKey,
+        Authorization: `Bearer ${active.access_token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ conversationId, messageId })
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(payload.error || `Assistant request failed (${response.status})`);
+    }
+    return payload;
+  }
+
+  async function sendMessage(body, requestHuman = false) {
     await ensureConversation();
     const active = await ensureSession();
     if (requestHuman) {
@@ -299,8 +328,9 @@
         `pc_chat_conversations?id=eq.${encodeURIComponent(conversationId)}`,
         { method: "PATCH", body: { human_requested: true }, prefer: "return=minimal" }
       );
+      humanRequested = true;
     }
-    await databaseRequest("pc_chat_messages", {
+    const inserted = await databaseRequest("pc_chat_messages", {
       method: "POST",
       body: [{
         conversation_id: conversationId,
@@ -310,6 +340,28 @@
       }]
     });
     await refreshMessages();
+    if (humanRequested) {
+      setStatus(text("Team member requested · replies appear here", "تم طلب عضو من الفريق · ستظهر الردود هنا"));
+      return;
+    }
+
+    const messageId = inserted?.[0]?.id;
+    if (!messageId) throw new Error("Your message was sent, but its assistant reply could not be requested.");
+    setStatus(text("AI assistant is thinking…", "المساعد الذكي يفكر…"));
+    try {
+      await requestAssistantReply(messageId);
+      await refreshMessages();
+    } catch (error) {
+      console.error("AI assistant reply failed", error);
+      setStatus(text(
+        "AI reply unavailable · request a team member below",
+        "المساعد غير متاح حالياً · يمكنك طلب عضو من الفريق أدناه"
+      ));
+      showError(text(
+        "We couldn't get an AI reply right now. Your message was sent; you can request a team member below.",
+        "تعذّر الحصول على رد من المساعد حالياً. تم إرسال رسالتك؛ يمكنك طلب عضو من الفريق أدناه."
+      ));
+    }
   }
 
   const canned = {
@@ -381,11 +433,7 @@
         await sendMessage(text(
           "I'd like to speak with a ProCandidates team member.",
           "أرغب في التحدث مع أحد أعضاء فريق ProCandidates."
-        ));
-        bubble(text(
-          "Your request is in the team inbox. A team member can reply here.",
-          "وصل طلبك إلى صندوق الفريق، ويمكن لأحد أعضاء الفريق الرد هنا."
-        ), "operator");
+        ), true);
       } catch (error) {
         console.error("Human handoff failed", error);
         showError(text("We couldn't send your request. Please try again.", "تعذّر إرسال طلبك. حاول مرة أخرى."));
@@ -410,9 +458,8 @@
     input.disabled = true;
     form.querySelector("button[type=submit]").disabled = true;
     try {
-      await sendMessage(body, true);
+      await sendMessage(body);
       input.value = "";
-      setStatus(text("Message sent · team replies appear here", "تم إرسال الرسالة · ستظهر ردود الفريق هنا"));
     } catch (error) {
       console.error("Chat message send failed", error);
       showError(text("Your message couldn't be sent. Please try again.", "تعذّر إرسال رسالتك. حاول مرة أخرى."));

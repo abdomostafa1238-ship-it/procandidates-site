@@ -19,7 +19,7 @@ create table if not exists public.pc_chat_conversations (
 create table if not exists public.pc_chat_messages (
   id uuid primary key default gen_random_uuid(),
   conversation_id uuid not null references public.pc_chat_conversations(id) on delete cascade,
-  sender text not null check (sender in ('visitor', 'operator')),
+  sender text not null check (sender in ('visitor', 'operator', 'assistant')),
   sender_id uuid not null references auth.users(id) on delete cascade,
   body text not null check (char_length(body) between 1 and 2000),
   created_at timestamptz not null default now()

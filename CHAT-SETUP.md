@@ -46,6 +46,10 @@ The function also limits each visitor to one AI reply request every five
 seconds. OpenAI usage is billed separately; set a spending limit in your OpenAI
 account.
 
+Each page load starts a fresh conversation for the current anonymous visitor.
+Refreshing starts a new chat; previous conversations remain in the admin inbox
+and are not deleted.
+
 ## Using the inbox
 
 After these settings and the website deployment are complete, open

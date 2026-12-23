@@ -14,7 +14,6 @@
   const widgetPositionKey = "pc-chat-widget-position";
   let launcherWasDragged = false;
   const sessionKey = "pc-chat-auth";
-  const conversationKey = "pc-chat-conversation";
   let session;
   let conversationId;
   let humanRequested = false;
@@ -241,17 +240,8 @@
   }
 
   async function ensureConversation() {
+    if (conversationId) return conversationId;
     const active = await ensureSession();
-    conversationId = localStorage.getItem(conversationKey);
-    if (conversationId) {
-      const existing = await databaseRequest(
-        `pc_chat_conversations?id=eq.${encodeURIComponent(conversationId)}&select=id,human_requested&limit=1`
-      );
-      if (existing?.length) {
-        humanRequested = existing[0].human_requested;
-        return conversationId;
-      }
-    }
     const created = await databaseRequest("pc_chat_conversations", {
       method: "POST",
       body: [{ visitor_id: active.user.id }]
@@ -259,7 +249,6 @@
     if (!created?.[0]?.id) throw new Error("Conversation could not be created");
     conversationId = created[0].id;
     humanRequested = false;
-    localStorage.setItem(conversationKey, conversationId);
     return conversationId;
   }
 

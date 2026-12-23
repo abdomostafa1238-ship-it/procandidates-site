@@ -37,4 +37,5 @@ end;
 $$;
 
 revoke all on function public.pc_chat_claim_ai_reply(uuid) from public, anon, authenticated;
+grant usage on schema public to service_role;
 grant execute on function public.pc_chat_claim_ai_reply(uuid) to service_role;
